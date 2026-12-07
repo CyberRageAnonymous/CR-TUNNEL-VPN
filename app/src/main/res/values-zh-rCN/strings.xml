@@ -695,4 +695,24 @@
     <string name="widget_disabled">小部件已禁用</string>
     <string name="title_pref_widget_enabled">启用小部件</string>
     <string name="summary_pref_widget_enabled">在主屏幕上显示 VPN 状态小部件</string>
+    <string name="title_anti_filter_settings">反过滤</string>
+    <string name="title_pref_auto_fallback">失败时自动切换</string>
+    <string name="summary_pref_auto_fallback">连接失败时自动切换到下一个服务器</string>
+    <string name="title_pref_auto_fallback_max">最大切换次数</string>
+    <string name="title_pref_block_page_check">拦截页检测</string>
+    <string name="summary_pref_block_page_check">定期检查是否有拦截页劫持你的流量</string>
+    <string name="dpi_probe_run">运行 DPI 探测</string>
+    <string name="dpi_probe_running">正在探测网络…</string>
+    <string name="dpi_probe_hint">建议断开连接时运行。检测你的网络使用的过滤类型。</string>
+    <string name="dpi_probe_none">未检测到过滤</string>
+    <string name="dpi_probe_dns_hijack">检测到 DNS 劫持 — 建议使用 DoH</string>
+    <string name="dpi_probe_tcp_reset">检测到 TCP 重置 — 建议使用 TLS 分片</string>
+    <string name="dpi_probe_sni_blocked">检测到 SNI/TLS 过滤 — 建议使用分片和浏览器指纹</string>
+    <string name="dpi_probe_http_intercepted">检测到 HTTP 拦截（拦截页）— 建议使用流量嗅探</string>
+    <string name="dpi_probe_unknown">无法判断过滤类型</string>
+    <string name="dpi_probe_apply">应用推荐设置</string>
+    <string name="dpi_probe_applied">已应用推荐设置 — 请重新连接以生效</string>
+    <string name="auto_fallback_status">正在尝试下一个服务器（%1$d/%2$d）…</string>
+    <string name="block_page_detected">有拦截页正在劫持你的连接</string>
+    <string name="sub_setting_backup_url">备用地址</string>
 </resources>

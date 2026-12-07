@@ -3,6 +3,7 @@ package com.cr.tunnel.dto.entities
 data class SubscriptionItem(
     var remarks: String = "",
     var url: String = "",
+    var backupUrl: String = "",
     var enabled: Boolean = true,
     val addedTime: Long = System.currentTimeMillis(),
     var lastUpdated: Long = -1,

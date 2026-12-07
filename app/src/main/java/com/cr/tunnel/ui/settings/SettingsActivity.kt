@@ -17,6 +17,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -28,6 +29,9 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.cr.tunnel.AppConfig
 import com.cr.tunnel.AppConfig.VPN
 import com.cr.tunnel.R
+import com.cr.tunnel.core.DpiProbe
+import com.cr.tunnel.extension.toast
+import com.cr.tunnel.extension.toastSuccess
 import com.cr.tunnel.handler.AppLocaleManager
 import com.cr.tunnel.handler.MmkvManager
 import com.cr.tunnel.handler.MmkvManager.rememberMmkvBool
@@ -46,6 +50,9 @@ import com.cr.tunnel.ui.compose.ThemeManager
 import com.cr.tunnel.ui.compose.verticalScrollbar
 import com.cr.tunnel.ui.dnssettings.DnsCustomActivity
 import com.cr.tunnel.util.Utils
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 class SettingsActivity : BaseComponentActivity() {
 
@@ -63,6 +70,17 @@ class SettingsActivity : BaseComponentActivity() {
             onModeHelpClicked = { Utils.openUri(this, AppConfig.APP_WIKI_MODE) }
         )
     }
+}
+
+@Composable
+private fun probeResultText(result: String): String = when (result) {
+    "" -> stringResource(R.string.dpi_probe_hint)
+    "NONE" -> stringResource(R.string.dpi_probe_none)
+    "DNS_HIJACK" -> stringResource(R.string.dpi_probe_dns_hijack)
+    "TCP_RESET" -> stringResource(R.string.dpi_probe_tcp_reset)
+    "SNI_BLOCKED" -> stringResource(R.string.dpi_probe_sni_blocked)
+    "HTTP_INTERCEPTED" -> stringResource(R.string.dpi_probe_http_intercepted)
+    else -> stringResource(R.string.dpi_probe_unknown)
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -150,6 +168,16 @@ fun SettingsScreen(
     var routeOnlyEnabled by rememberMmkvBool(AppConfig.PREF_ROUTE_ONLY_ENABLED, false)
     var coreLogLevel by rememberMmkvString(AppConfig.PREF_LOGLEVEL, "warning")
     var outboundResolveMethod by rememberMmkvString(AppConfig.PREF_OUTBOUND_DOMAIN_RESOLVE_METHOD, "0")
+
+    var antiFilterExpanded by rememberSaveable { mutableStateOf(false) }
+    var autoFallback by rememberMmkvBool(AppConfig.PREF_AUTO_FALLBACK_ENABLED, true)
+    var autoFallbackMax by rememberMmkvString(AppConfig.PREF_AUTO_FALLBACK_MAX, "3")
+    var blockPageCheck by rememberMmkvBool(AppConfig.PREF_BLOCK_PAGE_CHECK_ENABLED, true)
+    var probeRunning by remember { mutableStateOf(false) }
+    var probeResult by remember {
+        mutableStateOf(MmkvManager.decodeSettingsString(AppConfig.PREF_DPI_PROBE_RESULT, "") ?: "")
+    }
+    val antiFilterScope = rememberCoroutineScope()
 
     var isBooted by rememberMmkvBool(AppConfig.PREF_IS_BOOTED, false)
     var delayTestUrl by rememberMmkvString(AppConfig.PREF_DELAY_TEST_URL, "")
@@ -458,6 +486,66 @@ fun SettingsScreen(
                     values = outboundResolveValues,
                     selectedValue = outboundResolveMethod,
                     onSelected = { outboundResolveMethod = it }
+                )
+            }
+
+            CollapsiblePreferenceGroupHeader(
+                title = stringResource(R.string.title_anti_filter_settings),
+                expanded = antiFilterExpanded,
+                onExpandedChange = { antiFilterExpanded = it }
+            )
+            if (antiFilterExpanded) {
+                SettingsMenuItem(
+                    title = if (probeRunning) {
+                        stringResource(R.string.dpi_probe_running)
+                    } else {
+                        stringResource(R.string.dpi_probe_run)
+                    },
+                    subtitle = probeResultText(probeResult),
+                    onClick = {
+                        if (!probeRunning) {
+                            probeRunning = true
+                            antiFilterScope.launch {
+                                val result = withContext(Dispatchers.IO) { DpiProbe.run() }
+                                MmkvManager.encodeSettings(
+                                    AppConfig.PREF_DPI_PROBE_RESULT,
+                                    result.type.name
+                                )
+                                probeResult = result.type.name
+                                probeRunning = false
+                            }
+                        }
+                    }
+                )
+                SettingsMenuItem(
+                    title = stringResource(R.string.dpi_probe_apply),
+                    onClick = {
+                        when {
+                            DpiProbe.applyRecommendation(probeResult) ->
+                                context.toastSuccess(R.string.dpi_probe_applied)
+                            probeResult == "NONE" -> context.toast(R.string.dpi_probe_none)
+                            else -> context.toast(R.string.dpi_probe_unknown)
+                        }
+                    }
+                )
+                SettingsSwitchItem(
+                    title = stringResource(R.string.title_pref_auto_fallback),
+                    summary = stringResource(R.string.summary_pref_auto_fallback),
+                    checked = autoFallback,
+                    onCheckedChange = { autoFallback = it }
+                )
+                SettingsEditItem(
+                    title = stringResource(R.string.title_pref_auto_fallback_max),
+                    value = autoFallbackMax,
+                    enabled = autoFallback,
+                    keyboardNumber = true,
+                    onValueChanged = { autoFallbackMax = it }
+                )
+                SettingsSwitchItem(
+                    title = stringResource(R.string.title_pref_block_page_check),
+                    summary = stringResource(R.string.summary_pref_block_page_check),
+                    checked = blockPageCheck,
+                    onCheckedChange = { blockPageCheck = it }
                 )
             }
 

@@ -695,4 +695,24 @@
     <string name="widget_disabled">小工具已停用</string>
     <string name="title_pref_widget_enabled">啟用小工具</string>
     <string name="summary_pref_widget_enabled">在主畫面上顯示 VPN 狀態小工具</string>
+    <string name="title_anti_filter_settings">反過濾</string>
+    <string name="title_pref_auto_fallback">失敗時自動切換</string>
+    <string name="summary_pref_auto_fallback">連線失敗時自動切換到下一台伺服器</string>
+    <string name="title_pref_auto_fallback_max">最大切換次數</string>
+    <string name="title_pref_block_page_check">攔截頁偵測</string>
+    <string name="summary_pref_block_page_check">定期檢查是否有攔截頁劫持你的流量</string>
+    <string name="dpi_probe_run">執行 DPI 探測</string>
+    <string name="dpi_probe_running">正在探測網路…</string>
+    <string name="dpi_probe_hint">建議斷線時執行。偵測你的網路使用的過濾類型。</string>
+    <string name="dpi_probe_none">未偵測到過濾</string>
+    <string name="dpi_probe_dns_hijack">偵測到 DNS 遭劫持 — 建議使用 DoH</string>
+    <string name="dpi_probe_tcp_reset">偵測到 TCP 重設 — 建議使用 TLS 分片</string>
+    <string name="dpi_probe_sni_blocked">偵測到 SNI/TLS 過濾 — 建議使用分片和瀏覽器指紋</string>
+    <string name="dpi_probe_http_intercepted">偵測到 HTTP 攔截（攔截頁）— 建議使用流量嗅探</string>
+    <string name="dpi_probe_unknown">無法判斷過濾類型</string>
+    <string name="dpi_probe_apply">套用建議設定</string>
+    <string name="dpi_probe_applied">已套用建議設定 — 請重新連線以生效</string>
+    <string name="auto_fallback_status">正在嘗試下一台伺服器（%1$d/%2$d）…</string>
+    <string name="block_page_detected">有攔截頁正在劫持你的連線</string>
+    <string name="sub_setting_backup_url">備用位址</string>
 </resources>

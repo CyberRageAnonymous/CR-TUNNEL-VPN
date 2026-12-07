@@ -17,6 +17,10 @@ object AppConfig {
 
     const val PREF_SNIFFING_ENABLED = "pref_sniffing_enabled"
     const val PREF_ROUTE_ONLY_ENABLED = "pref_route_only_enabled"
+    const val PREF_DPI_PROBE_RESULT = "pref_dpi_probe_result"
+    const val PREF_AUTO_FALLBACK_ENABLED = "pref_auto_fallback_enabled"
+    const val PREF_AUTO_FALLBACK_MAX = "pref_auto_fallback_max"
+    const val PREF_BLOCK_PAGE_CHECK_ENABLED = "pref_block_page_check_enabled"
     const val PREF_PER_APP_PROXY = "pref_per_app_proxy"
     const val PREF_PER_APP_PROXY_SET = "pref_per_app_proxy_set"
     const val PREF_PER_APP_PROXY_DIRECT = "pref_per_app_proxy_direct"

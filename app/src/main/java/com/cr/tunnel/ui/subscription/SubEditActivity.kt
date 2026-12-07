@@ -94,6 +94,16 @@ class SubEditActivity : BaseComponentActivity() {
                 }
             }
         }
+        if (subItem.backupUrl.isNotEmpty()) {
+            if (!Utils.isValidUrl(subItem.backupUrl)) {
+                toast(R.string.toast_invalid_url)
+                return false
+            }
+            if (!Utils.isValidSubUrl(subItem.backupUrl) && !subItem.allowInsecureUrl) {
+                toast(R.string.toast_insecure_url_protocol)
+                return false
+            }
+        }
 
         if (subItem.autoUpdate && subItem.updateInterval < AppConfig.SUBSCRIPTION_MIN_INTERVAL_MINUTES) {
             toast(R.string.toast_invalid_update_interval)
@@ -131,6 +141,7 @@ fun SubEditScreen(
 ) {
     var remarks by rememberSaveable { mutableStateOf(initial.remarks.orEmpty()) }
     var url by rememberSaveable { mutableStateOf(initial.url.orEmpty()) }
+    var backupUrl by rememberSaveable { mutableStateOf(initial.backupUrl) }
     var userAgent by rememberSaveable { mutableStateOf(initial.userAgent.orEmpty()) }
     var requestHeaders by rememberSaveable { mutableStateOf(initial.requestHeaders.orEmpty()) }
     var filter by rememberSaveable { mutableStateOf(initial.filter ?: "") }
@@ -149,6 +160,7 @@ fun SubEditScreen(
         val subItem = MmkvManager.decodeSubscription(editSubId) ?: SubscriptionItem()
         subItem.remarks = remarks
         subItem.url = url
+        subItem.backupUrl = backupUrl
         subItem.userAgent = userAgent
         subItem.requestHeaders = requestHeaders
         subItem.filter = filter
@@ -195,6 +207,7 @@ fun SubEditScreen(
         ) {
             FormTextField(stringResource(R.string.sub_setting_remarks), remarks, { remarks = it })
             FormTextField(stringResource(R.string.sub_setting_url), url, { url = it })
+            FormTextField(stringResource(R.string.sub_setting_backup_url), backupUrl, { backupUrl = it })
             FormTextField(stringResource(R.string.sub_setting_user_agent), userAgent, { userAgent = it })
             FormTextField(stringResource(R.string.sub_setting_request_headers), requestHeaders, { requestHeaders = it })
             FormTextField(stringResource(R.string.sub_setting_filter), filter, { filter = it })

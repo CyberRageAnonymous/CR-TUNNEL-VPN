@@ -695,4 +695,24 @@
     <string name="widget_disabled">تم تعطيل الويدجت</string>
     <string name="title_pref_widget_enabled">تفعيل الويدجت</string>
     <string name="summary_pref_widget_enabled">إظهار ويدجت حالة VPN على الشاشة الرئيسية</string>
+    <string name="title_anti_filter_settings">مكافحة الحجب</string>
+    <string name="title_pref_auto_fallback">التبديل التلقائي عند الفشل</string>
+    <string name="summary_pref_auto_fallback">التبديل تلقائيًا إلى الخادم التالي عند فشل الاتصال</string>
+    <string name="title_pref_auto_fallback_max">الحد الأقصى لمحاولات التبديل</string>
+    <string name="title_pref_block_page_check">كشف صفحة الحجب</string>
+    <string name="summary_pref_block_page_check">فحص دوري لمعرفة ما إذا كانت صفحة حجب تعتقل حركتك</string>
+    <string name="dpi_probe_run">تشغيل فحص DPI</string>
+    <string name="dpi_probe_running">جارٍ فحص الشبكة…</string>
+    <string name="dpi_probe_hint">يفضل تشغيله دون اتصال. يحدد نوع الفلترة المطبقة على شبكتك.</string>
+    <string name="dpi_probe_none">لم يُكتشف أي تفلتر</string>
+    <string name="dpi_probe_dns_hijack">تم اكتشاف اختطاف DNS — يُوصى بـ DoH</string>
+    <string name="dpi_probe_tcp_reset">تم اكتشاف قطع اتصالات TCP — يُوصى بتقطيع TLS</string>
+    <string name="dpi_probe_sni_blocked">تم اكتشاف تفلتر SNI/TLS — يُوصى بالتقطيع وببصمة المتصفح</string>
+    <string name="dpi_probe_http_intercepted">تم اكتشاف اعتراض HTTP (صفحة حجب) — يُوصى بتنصّل الحزم</string>
+    <string name="dpi_probe_unknown">تعذّر تحديد نوع الفلترة</string>
+    <string name="dpi_probe_apply">تطبيق الإعدادات الموصى بها</string>
+    <string name="dpi_probe_applied">تم تطبيق الإعدادات الموصى بها — أعد الاتصال لتفعيلها</string>
+    <string name="auto_fallback_status">جارٍ تجربة الخادم التالي (%1$d/%2$d)…</string>
+    <string name="block_page_detected">صفحة حجب تعترض اتصالك</string>
+    <string name="sub_setting_backup_url">عنوان احتياطي</string>
 </resources>

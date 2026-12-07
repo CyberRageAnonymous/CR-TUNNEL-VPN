@@ -697,4 +697,25 @@
     <string name="title_pref_widget_enabled">Enable widget</string>
     <string name="summary_pref_widget_enabled">Show VPN status widget on home screen</string>
     <string name="traffic_history_title">Traffic History</string>
+
+    <string name="title_anti_filter_settings">Anti-filtering</string>
+    <string name="title_pref_auto_fallback">Auto fallback on failure</string>
+    <string name="summary_pref_auto_fallback">Automatically switch to the next server when the connection fails</string>
+    <string name="title_pref_auto_fallback_max">Max fallback attempts</string>
+    <string name="title_pref_block_page_check">Block page detection</string>
+    <string name="summary_pref_block_page_check">Periodically check whether a censored block page is intercepting your traffic</string>
+    <string name="dpi_probe_run">Run DPI probe</string>
+    <string name="dpi_probe_running">Probing the network…</string>
+    <string name="dpi_probe_hint">Best run while disconnected. Detects which kind of filtering your network applies.</string>
+    <string name="dpi_probe_none">No filtering detected</string>
+    <string name="dpi_probe_dns_hijack">DNS hijacking detected — DoH recommended</string>
+    <string name="dpi_probe_tcp_reset">TCP resets detected — TLS fragmentation recommended</string>
+    <string name="dpi_probe_sni_blocked">SNI/TLS filtering detected — fragmentation plus browser fingerprint recommended</string>
+    <string name="dpi_probe_http_intercepted">HTTP interception (block page) detected — sniffing recommended</string>
+    <string name="dpi_probe_unknown">Could not detect the filter type</string>
+    <string name="dpi_probe_apply">Apply recommended settings</string>
+    <string name="dpi_probe_applied">Recommended settings applied — reconnect to take effect</string>
+    <string name="auto_fallback_status">Trying next server (%1$d/%2$d)…</string>
+    <string name="block_page_detected">A block page is intercepting your connection</string>
+    <string name="sub_setting_backup_url">Backup URL</string>
 </resources>
