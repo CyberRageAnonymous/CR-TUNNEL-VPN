@@ -69,6 +69,7 @@ import com.cr.tunnel.R
 import com.cr.tunnel.dto.entities.ProfileItem
 import com.cr.tunnel.handler.MmkvManager
 import com.cr.tunnel.ui.compose.LocalDarkTheme
+import com.cr.tunnel.ui.compose.LocalEmeraldTheme
 import com.cr.tunnel.ui.compose.LocalNeonTheme
 import com.cr.tunnel.ui.compose.QRCodeDialog
 import com.cr.tunnel.ui.compose.GlassCard
@@ -429,6 +430,7 @@ private fun HomeTab(
 ) {
     val trafficState by mainViewModel.trafficState.collectAsStateWithLifecycle()
     val isNeon = LocalNeonTheme.current
+    val isEmerald = LocalEmeraldTheme.current
     Box(
         modifier = Modifier
             .fillMaxSize()
@@ -440,7 +442,7 @@ private fun HomeTab(
             modifier = Modifier
                 .fillMaxSize(),
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Center
+            verticalArrangement = if (isEmerald) Arrangement.Top else Arrangement.Center
         ) {
             AnimatedVisibility(
                 visible = uiState.isAutoOptimizing,
@@ -454,22 +456,22 @@ private fun HomeTab(
                 isRunning = uiState.isRunning,
                 isConnecting = uiState.isConnecting,
                 isAutoOptimizing = uiState.isAutoOptimizing,
-            isDarkTheme = isDarkTheme,
-            connectedAtMs = trafficState.connectedAtMs,
-            uplinkSpeed = trafficState.uplinkSpeed,
-            downlinkSpeed = trafficState.downlinkSpeed,
-            totalUplink = trafficState.totalUplink,
-            totalDownlink = trafficState.totalDownlink,
-            onToggle = { onAction(MainAction.ToggleService) },
-            onTest = { onAction(MainAction.TestCurrentServer) },
-            onAutoOptimize = { onAction(MainAction.AutoOptimize) },
-            onCancelAutoOptimize = { onAction(MainAction.CancelAutoOptimize) }
-        )
-        TrafficHistoryCard(
-            uplinkSpeed = trafficState.uplinkSpeed ?: "",
-            downlinkSpeed = trafficState.downlinkSpeed ?: "",
-            isDarkTheme = isDarkTheme
-        )
+                isDarkTheme = isDarkTheme,
+                connectedAtMs = trafficState.connectedAtMs,
+                uplinkSpeed = trafficState.uplinkSpeed,
+                downlinkSpeed = trafficState.downlinkSpeed,
+                totalUplink = trafficState.totalUplink,
+                totalDownlink = trafficState.totalDownlink,
+                modifier = if (isEmerald) Modifier.weight(1f) else Modifier,
+                emeraldLayout = isEmerald,
+                onToggle = { onAction(MainAction.ToggleService) },
+                onTest = { onAction(MainAction.TestCurrentServer) },
+                onAutoOptimize = { onAction(MainAction.AutoOptimize) },
+                onCancelAutoOptimize = { onAction(MainAction.CancelAutoOptimize) },
+                onImportQr = { onAction(MainAction.ImportQRcode) },
+                onImportClipboard = { onAction(MainAction.ImportClipboard) },
+                onImportFile = { onAction(MainAction.ImportConfigLocal) }
+            )
         }
     }
 }
@@ -590,7 +592,7 @@ fun OptimizeBanner(onCancel: () -> Unit) {
 }
 
 @Composable
-private fun TrafficHistoryCard(
+fun TrafficHistoryCard(
     uplinkSpeed: String,
     downlinkSpeed: String,
     isDarkTheme: Boolean

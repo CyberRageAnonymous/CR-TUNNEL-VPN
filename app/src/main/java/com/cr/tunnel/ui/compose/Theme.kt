@@ -97,6 +97,43 @@ private val DarkColor = darkColorScheme(
     surfaceContainerHighest = Color(0xFF252E55), // Blue Gray
 )
 
+private val V2rayColor = lightColorScheme(
+    primary = Color(0xFF1E88E5), // Material Blue
+    onPrimary = Color(0xFFFFFFFF), // White
+    primaryContainer = Color(0xFFD6E9FF), // Light Blue
+    onPrimaryContainer = Color(0xFF001C34), // Dark Blue
+    secondary = Color(0xFF546E7A), // Blue Gray
+    onSecondary = Color(0xFFFFFFFF), // White
+    secondaryContainer = Color(0xFFD7E3EB), // Light Blue Gray
+    onSecondaryContainer = Color(0xFF101C24), // Dark Blue Gray
+    tertiary = Color(0xFF00897B), // Teal
+    onTertiary = Color(0xFFFFFFFF), // White
+    tertiaryContainer = Color(0xFFB2DFDB), // Light Teal
+    onTertiaryContainer = Color(0xFF00201B), // Dark Teal
+    error = Color(0xFFBA1A1A), // Red
+    errorContainer = Color(0xFFFFDAD6), // Light Red
+    onError = Color(0xFFFFFFFF), // White
+    onErrorContainer = Color(0xFF410002), // Dark Red
+    background = Color(0xFFFDFBFF), // Near White
+    onBackground = Color(0xFF1A1C1E), // Almost Black
+    surface = Color(0xFFFFFFFF), // White
+    onSurface = Color(0xFF1A1C1E), // Almost Black
+    surfaceVariant = Color(0xFFDFE3EB), // Light Gray Blue
+    onSurfaceVariant = Color(0xFF43474E), // Dark Gray
+    outline = Color(0xFF73777F), // Gray
+    outlineVariant = Color(0xFFC3C7CF), // Light Gray
+    inverseSurface = Color(0xFF2F3033), // Dark Gray
+    inverseOnSurface = Color(0xFFF1F0F4), // Light Gray
+    inversePrimary = Color(0xFFA5C8FF), // Light Blue
+    scrim = Color(0xFF000000), // Black
+    surfaceTint = Color(0xFF1E88E5), // Blue
+    surfaceContainerLowest = Color(0xFFFFFFFF), // White
+    surfaceContainerLow = Color(0xFFF7F9FE), // Off White Blue
+    surfaceContainer = Color(0xFFF1F4FA), // Light Blue Gray
+    surfaceContainerHigh = Color(0xFFEBEEF6), // Light Blue Gray
+    surfaceContainerHighest = Color(0xFFE5E8F0), // Light Blue Gray
+)
+
 private val NeonColor = darkColorScheme(
     primary = Color(0xFF00F5FF), // Neon Cyan
     onPrimary = Color(0xFF002026), // Dark Cyan
@@ -171,6 +208,43 @@ private val PremiumColor = darkColorScheme(
     surfaceContainerHighest = Color(0xFF1F2537),
 )
 
+private val EmeraldColor = darkColorScheme(
+    primary = Color(0xFF34D399), // Emerald
+    onPrimary = Color(0xFF00331F), // Dark Green
+    primaryContainer = Color(0xFF0B3D2E), // Deep Emerald
+    onPrimaryContainer = Color(0xFFA7F3D0), // Light Mint
+    secondary = Color(0xFF6EE7B7), // Soft Mint
+    onSecondary = Color(0xFF00331F), // Dark Green
+    secondaryContainer = Color(0xFF1B4D3A), // Forest
+    onSecondaryContainer = Color(0xFFCFF7E6), // Pale Mint
+    tertiary = Color(0xFFA3E635), // Lime
+    onTertiary = Color(0xFF1C3400), // Dark Lime
+    tertiaryContainer = Color(0xFF2E4D00), // Deep Lime
+    onTertiaryContainer = Color(0xFFD9F99D), // Light Lime
+    error = Color(0xFFFFB4AB), // Light Red
+    errorContainer = Color(0xFF93000A), // Dark Red
+    onError = Color(0xFF690005), // Deep Red
+    onErrorContainer = Color(0xFFFFDAD6), // Light Red
+    background = Color(0xFF04120C), // Deep Green Black
+    onBackground = Color(0xFFE0FFF2), // Mint White
+    surface = Color(0xFF0A1A13), // Dark Green Surface
+    onSurface = Color(0xFFE0FFF2), // Mint White
+    surfaceVariant = Color(0xFF12261D), // Dark Forest
+    onSurfaceVariant = Color(0xFFB3CFC2), // Gray Mint
+    outline = Color(0xFF34D399), // Emerald Outline
+    outlineVariant = Color(0xFF1E3A2E), // Deep Forest
+    inverseSurface = Color(0xFFE0FFF2), // Mint White
+    inverseOnSurface = Color(0xFF04120C), // Deep Green Black
+    inversePrimary = Color(0xFF0B6B4B), // Dark Emerald
+    scrim = Color(0x80000000), // Black 50%
+    surfaceTint = Color(0xFF34D399), // Emerald
+    surfaceContainerLowest = Color(0xFF02100B), // Near Black Green
+    surfaceContainerLow = Color(0xFF0A1A13), // Dark Green
+    surfaceContainer = Color(0xFF0E2119), // Green Surface
+    surfaceContainerHigh = Color(0xFF142B21), // Elevated Green
+    surfaceContainerHighest = Color(0xFF1B352A), // Lighter Forest
+)
+
 // Semantic Colors
 val colorPing = Color(0xFF00D68F) // Mint Green
 val colorPingRed = Color(0xFFFF2D78) // Hot Pink Red
@@ -211,14 +285,15 @@ object ThemeManager {
 fun resolveDarkTheme(): Boolean {
     val mode by ThemeManager.themeMode.collectAsState()
     return when (mode) {
-        "1" -> false
-        "2", "3", "4" -> true
+        "1", "5" -> false
+        "2", "3", "4", "6" -> true
         else -> isSystemInDarkTheme()
     }
 }
 
 val LocalDarkTheme = compositionLocalOf { false }
 val LocalNeonTheme = compositionLocalOf { false }
+val LocalEmeraldTheme = compositionLocalOf { false }
 
 @Composable
 fun AppTheme(
@@ -228,7 +303,11 @@ fun AppTheme(
     val themeMode by ThemeManager.themeMode.collectAsState()
     val premiumMode = themeMode == "4"
     val neonMode = themeMode == "3"
+    val v2rayMode = themeMode == "5"
+    val emeraldMode = themeMode == "6"
     val colorScheme = when {
+        v2rayMode -> V2rayColor
+        emeraldMode -> EmeraldColor
         premiumMode -> PremiumColor
         neonMode -> NeonColor
         darkTheme -> DarkColor
@@ -251,6 +330,7 @@ fun AppTheme(
     CompositionLocalProvider(
         LocalDarkTheme provides darkTheme,
         LocalNeonTheme provides neonMode,
+        LocalEmeraldTheme provides emeraldMode,
         LocalAppSnackbar provides snackbarController
     ) {
         MaterialTheme(

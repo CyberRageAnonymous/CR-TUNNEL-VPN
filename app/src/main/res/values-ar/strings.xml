@@ -497,6 +497,9 @@
         <item>فاتح</item>
         <item>داكن</item>
         <item>CR Neon</item>
+        <item>Premium</item>
+        <item>V2Ray</item>
+        <item>Emerald</item>
     </string-array>
 
     <string name="routing_preset_china_whitelist">القائمة البيضاء للصين</string>
