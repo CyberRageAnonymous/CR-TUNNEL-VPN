@@ -25,6 +25,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -58,19 +59,24 @@ import androidx.compose.ui.unit.sp
 import com.cr.tunnel.R
 import com.cr.tunnel.ui.compose.LocalEmeraldTheme
 import com.cr.tunnel.ui.compose.LocalNeonTheme
+import com.cr.tunnel.ui.compose.LocalV2rayTheme
 import com.cr.tunnel.ui.compose.colorPing
+import com.cr.tunnel.ui.compose.colorFabInactiveDark
+import com.cr.tunnel.ui.compose.colorFabInactiveLight
 import com.cr.tunnel.ui.compose.glassCyan
 import com.cr.tunnel.ui.compose.glassSurface
 import com.cr.tunnel.ui.compose.neonCyan
 import com.cr.tunnel.ui.compose.neonPink
 import com.cr.tunnel.ui.compose.neonPurple
 import com.cr.tunnel.ui.compose.neonRingGlow
+import com.cr.tunnel.ui.compose.v2rayOrange
 import kotlinx.coroutines.delay
 
 private val NeonCyan = Color(0xFF00E5FF)
 private val NeonPurple = Color(0xFFA855F7)
 private val EmeraldGreen = Color(0xFF34D399)
 private val EmeraldLime = Color(0xFFA3E635)
+private val V2rayGreen = Color(0xFF009966)
 
 @Composable
 fun ConnectionSection(
@@ -86,6 +92,7 @@ fun ConnectionSection(
     totalDownlink: String,
     modifier: Modifier = Modifier,
     emeraldLayout: Boolean = false,
+    v2rayLayout: Boolean = false,
     onToggle: () -> Unit,
     onTest: () -> Unit,
     onAutoOptimize: () -> Unit,
@@ -106,6 +113,64 @@ fun ConnectionSection(
                 }
             }
         }
+    }
+
+    if (v2rayLayout) {
+        Box(
+            modifier = modifier.fillMaxSize()
+        ) {
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .align(Alignment.TopCenter)
+                    .verticalScroll(rememberScrollState())
+                    .padding(horizontal = 16.dp, vertical = 8.dp),
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                ProtectedBanner(
+                    isDarkTheme = isDarkTheme,
+                    isRunning = isRunning,
+                    isAutoOptimizing = isAutoOptimizing,
+                    onAutoOptimize = onAutoOptimize,
+                    onCancelAutoOptimize = onCancelAutoOptimize
+                )
+
+                Spacer(modifier = Modifier.height(14.dp))
+
+                if (isRunning) {
+                    ConnectionStatsBar(
+                        isDarkTheme = isDarkTheme,
+                        uplinkSpeed = uplinkSpeed,
+                        downlinkSpeed = downlinkSpeed,
+                        totalUplink = totalUplink,
+                        totalDownlink = totalDownlink
+                    )
+                    Spacer(modifier = Modifier.height(14.dp))
+                }
+
+                TrafficHistoryCard(
+                    uplinkSpeed = uplinkSpeed,
+                    downlinkSpeed = downlinkSpeed,
+                    isDarkTheme = isDarkTheme
+                )
+
+                // Keeps the last row clear of the floating connection bar.
+                Spacer(modifier = Modifier.height(120.dp))
+            }
+
+            V2rayConnectionBar(
+                statusText = displayText,
+                isRunning = isRunning,
+                isConnecting = isConnecting,
+                isDarkTheme = isDarkTheme,
+                onToggle = onToggle,
+                onTest = onTest,
+                modifier = Modifier
+                    .align(Alignment.BottomCenter)
+                    .padding(horizontal = 16.dp, bottom = 16.dp)
+            )
+        }
+        return
     }
 
     if (emeraldLayout) {
@@ -162,6 +227,19 @@ fun ConnectionSection(
                     downlinkSpeed = downlinkSpeed,
                     isDarkTheme = isDarkTheme
                 )
+
+                // Quick import actions live in the scroll flow, right after the
+                // traffic card, so they never sit on top of it.
+                Spacer(modifier = Modifier.height(16.dp))
+
+                QuickActionsRow(
+                    onImportQr = onImportQr,
+                    onImportClipboard = onImportClipboard,
+                    onImportFile = onImportFile
+                )
+
+                // Clears the fixed connect circle below.
+                Spacer(modifier = Modifier.height(200.dp))
             }
 
             Column(
@@ -170,12 +248,6 @@ fun ConnectionSection(
                     .padding(bottom = 20.dp),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
-                QuickActionsRow(
-                    onImportQr = onImportQr,
-                    onImportClipboard = onImportClipboard,
-                    onImportFile = onImportFile
-                )
-                Spacer(modifier = Modifier.height(12.dp))
                 ConnectionCircle(
                     isRunning = isRunning,
                     isConnecting = isConnecting,
@@ -279,6 +351,91 @@ private fun TestPillButton(onClick: () -> Unit) {
     }
 }
 
+// Floating connection control modeled after the v2rayNG bottom bar: a status
+// track that runs a latency test when tapped, plus a round start/stop knob
+// pinned to the physical end of the bar.
+@Composable
+private fun V2rayConnectionBar(
+    statusText: String,
+    isRunning: Boolean,
+    isConnecting: Boolean,
+    isDarkTheme: Boolean,
+    onToggle: () -> Unit,
+    onTest: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Box(
+        modifier = modifier
+            .fillMaxWidth()
+            .height(60.dp)
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxSize()
+                .clip(RoundedCornerShape(50))
+                .background(MaterialTheme.colorScheme.surface)
+                .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(50))
+                .clickable(onClick = onTest)
+                .padding(start = 18.dp, end = 74.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Box(
+                modifier = Modifier
+                    .size(9.dp)
+                    .clip(CircleShape)
+                    .background(
+                        if (isRunning) V2rayGreen
+                        else MaterialTheme.colorScheme.outline
+                    )
+            )
+            Spacer(modifier = Modifier.width(10.dp))
+            Text(
+                text = statusText,
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurface,
+                fontWeight = FontWeight.Medium,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+        }
+
+        Box(
+            modifier = Modifier
+                .align(Alignment.CenterEnd)
+                .size(56.dp)
+                .clip(CircleShape)
+                .background(
+                    when {
+                        isRunning -> v2rayOrange
+                        isDarkTheme -> colorFabInactiveDark
+                        else -> colorFabInactiveLight
+                    }
+                )
+                .clickable(onClick = onToggle),
+            contentAlignment = Alignment.Center
+        ) {
+            if (isConnecting) {
+                CircularProgressIndicator(
+                    color = Color.White,
+                    strokeWidth = 3.dp,
+                    modifier = Modifier.size(24.dp)
+                )
+            } else {
+                Icon(
+                    painter = painterResource(
+                        if (isRunning) R.drawable.ic_stop_24dp else R.drawable.ic_play_24dp
+                    ),
+                    contentDescription = stringResource(
+                        if (isRunning) R.string.acc_stop else R.string.acc_start
+                    ),
+                    tint = Color.White,
+                    modifier = Modifier.size(26.dp)
+                )
+            }
+        }
+    }
+}
+
 @Composable
 private fun QuickActionsRow(
     onImportQr: () -> Unit,
@@ -340,7 +497,8 @@ private fun ProtectedBanner(
                 darkTheme = isDarkTheme,
                 cornerRadius = 18.dp,
                 fillAlpha = if (isDarkTheme) 0.10f else 0.16f,
-                edgeAlpha = 0.45f
+                edgeAlpha = 0.45f,
+                flat = LocalV2rayTheme.current
             )
             .padding(start = 16.dp, end = 10.dp, top = 10.dp, bottom = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -425,7 +583,8 @@ private fun ConnectionStatsBar(
                 darkTheme = isDarkTheme,
                 cornerRadius = 18.dp,
                 fillAlpha = if (isDarkTheme) 0.10f else 0.16f,
-                edgeAlpha = 0.35f
+                edgeAlpha = 0.35f,
+                flat = LocalV2rayTheme.current
             )
             .padding(horizontal = 16.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically

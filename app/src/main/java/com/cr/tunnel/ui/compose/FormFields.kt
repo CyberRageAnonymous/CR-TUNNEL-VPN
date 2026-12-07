@@ -43,7 +43,7 @@ fun FormTextField(
         modifier = modifier
             .fillMaxWidth()
             .padding(horizontal = 16.dp, vertical = 4.dp)
-            .glassFill(LocalDarkTheme.current)
+            .glassFill(LocalDarkTheme.current, flat = LocalV2rayTheme.current)
     ) {
         OutlinedTextField(
             value = value,
@@ -97,7 +97,7 @@ fun FormDropdownField(
         modifier = modifier
             .fillMaxWidth()
             .padding(horizontal = 16.dp, vertical = 4.dp)
-            .glassFill(LocalDarkTheme.current)
+            .glassFill(LocalDarkTheme.current, flat = LocalV2rayTheme.current)
     ) {
         OutlinedTextField(
             value = value,

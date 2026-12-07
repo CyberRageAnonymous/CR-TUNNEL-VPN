@@ -97,41 +97,43 @@ private val DarkColor = darkColorScheme(
     surfaceContainerHighest = Color(0xFF252E55), // Blue Gray
 )
 
+// Palette copied from the upstream v2rayNG light theme: black primary,
+// orange accent (0xFFF97910) and green for connected/ping states.
 private val V2rayColor = lightColorScheme(
-    primary = Color(0xFF1E88E5), // Material Blue
+    primary = Color(0xFF000000), // Black
     onPrimary = Color(0xFFFFFFFF), // White
-    primaryContainer = Color(0xFFD6E9FF), // Light Blue
-    onPrimaryContainer = Color(0xFF001C34), // Dark Blue
-    secondary = Color(0xFF546E7A), // Blue Gray
+    primaryContainer = Color(0xFFE7E7E7), // Light Gray
+    onPrimaryContainer = Color(0xFF1A1A1A), // Near Black
+    secondary = Color(0xFFF97910), // v2rayNG Orange
     onSecondary = Color(0xFFFFFFFF), // White
-    secondaryContainer = Color(0xFFD7E3EB), // Light Blue Gray
-    onSecondaryContainer = Color(0xFF101C24), // Dark Blue Gray
-    tertiary = Color(0xFF00897B), // Teal
+    secondaryContainer = Color(0xFFFFE4CE), // Light Orange
+    onSecondaryContainer = Color(0xFF3A1500), // Dark Orange Brown
+    tertiary = Color(0xFF009966), // v2rayNG Green
     onTertiary = Color(0xFFFFFFFF), // White
-    tertiaryContainer = Color(0xFFB2DFDB), // Light Teal
-    onTertiaryContainer = Color(0xFF00201B), // Dark Teal
+    tertiaryContainer = Color(0xFFB2F2DA), // Light Green
+    onTertiaryContainer = Color(0xFF00211A), // Dark Green
     error = Color(0xFFBA1A1A), // Red
     errorContainer = Color(0xFFFFDAD6), // Light Red
     onError = Color(0xFFFFFFFF), // White
     onErrorContainer = Color(0xFF410002), // Dark Red
-    background = Color(0xFFFDFBFF), // Near White
-    onBackground = Color(0xFF1A1C1E), // Almost Black
-    surface = Color(0xFFFFFFFF), // White
-    onSurface = Color(0xFF1A1C1E), // Almost Black
-    surfaceVariant = Color(0xFFDFE3EB), // Light Gray Blue
-    onSurfaceVariant = Color(0xFF43474E), // Dark Gray
-    outline = Color(0xFF73777F), // Gray
-    outlineVariant = Color(0xFFC3C7CF), // Light Gray
+    background = Color(0xFFF7F7F7), // Light Gray App Background
+    onBackground = Color(0xFF1A1A1A), // Near Black
+    surface = Color(0xFFFFFFFF), // White Cards
+    onSurface = Color(0xFF1A1A1A), // Near Black
+    surfaceVariant = Color(0xFFECECEC), // Light Gray
+    onSurfaceVariant = Color(0xFF5F5F5F), // Dark Gray
+    outline = Color(0xFF757575), // Gray
+    outlineVariant = Color(0xFFE3E3E3), // Divider Gray
     inverseSurface = Color(0xFF2F3033), // Dark Gray
     inverseOnSurface = Color(0xFFF1F0F4), // Light Gray
-    inversePrimary = Color(0xFFA5C8FF), // Light Blue
+    inversePrimary = Color(0xFF9E9E9E), // Gray
     scrim = Color(0xFF000000), // Black
-    surfaceTint = Color(0xFF1E88E5), // Blue
+    surfaceTint = Color(0xFF000000), // Black
     surfaceContainerLowest = Color(0xFFFFFFFF), // White
-    surfaceContainerLow = Color(0xFFF7F9FE), // Off White Blue
-    surfaceContainer = Color(0xFFF1F4FA), // Light Blue Gray
-    surfaceContainerHigh = Color(0xFFEBEEF6), // Light Blue Gray
-    surfaceContainerHighest = Color(0xFFE5E8F0), // Light Blue Gray
+    surfaceContainerLow = Color(0xFFF7F7F7), // Light Gray
+    surfaceContainer = Color(0xFFF1F1F1), // Light Gray
+    surfaceContainerHigh = Color(0xFFEBEBEB), // Light Gray
+    surfaceContainerHighest = Color(0xFFE5E5E5), // Light Gray
 )
 
 private val NeonColor = darkColorScheme(
@@ -254,6 +256,7 @@ val colorFabInactiveLight = Color(0xFF9C9C9C) // Gray
 val colorFabInactiveDark = Color(0xFF646464) // Dark Gray
 val dividerColorLight = Color(0xFFE0E0E0) // Light Gray
 val dividerColorDark = Color(0xFF233052) // Dark Blue
+val v2rayOrange = Color(0xFFF97910) // v2rayNG accent orange
 
 // Toast Colors 70%
 val toastNormalBgLight = Color(0xB3353A3E) // Dark Gray
@@ -294,6 +297,7 @@ fun resolveDarkTheme(): Boolean {
 val LocalDarkTheme = compositionLocalOf { false }
 val LocalNeonTheme = compositionLocalOf { false }
 val LocalEmeraldTheme = compositionLocalOf { false }
+val LocalV2rayTheme = compositionLocalOf { false }
 
 @Composable
 fun AppTheme(
@@ -331,6 +335,7 @@ fun AppTheme(
         LocalDarkTheme provides darkTheme,
         LocalNeonTheme provides neonMode,
         LocalEmeraldTheme provides emeraldMode,
+        LocalV2rayTheme provides v2rayMode,
         LocalAppSnackbar provides snackbarController
     ) {
         MaterialTheme(

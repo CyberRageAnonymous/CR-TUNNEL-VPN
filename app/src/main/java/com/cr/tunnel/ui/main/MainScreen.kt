@@ -71,6 +71,7 @@ import com.cr.tunnel.handler.MmkvManager
 import com.cr.tunnel.ui.compose.LocalDarkTheme
 import com.cr.tunnel.ui.compose.LocalEmeraldTheme
 import com.cr.tunnel.ui.compose.LocalNeonTheme
+import com.cr.tunnel.ui.compose.LocalV2rayTheme
 import com.cr.tunnel.ui.compose.QRCodeDialog
 import com.cr.tunnel.ui.compose.GlassCard
 import com.cr.tunnel.ui.compose.glassCyan
@@ -431,18 +432,24 @@ private fun HomeTab(
     val trafficState by mainViewModel.trafficState.collectAsStateWithLifecycle()
     val isNeon = LocalNeonTheme.current
     val isEmerald = LocalEmeraldTheme.current
+    val isV2ray = LocalV2rayTheme.current
+    // V2Ray and Emerald both stack their content on top and control the
+    // connection from a fixed element at the bottom of the screen.
+    val stackedLayout = isEmerald || isV2ray
     Box(
         modifier = Modifier
             .fillMaxSize()
     ) {
-        if (!isNeon) {
+        // The rotating-circle background is skipped for the neon, v2ray and
+        // emerald themes; each of them brings its own look.
+        if (!isNeon && !stackedLayout) {
             AnimatedHomeBackground(isDarkTheme = isDarkTheme)
         }
         Column(
             modifier = Modifier
                 .fillMaxSize(),
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = if (isEmerald) Arrangement.Top else Arrangement.Center
+            verticalArrangement = if (stackedLayout) Arrangement.Top else Arrangement.Center
         ) {
             AnimatedVisibility(
                 visible = uiState.isAutoOptimizing,
@@ -462,8 +469,9 @@ private fun HomeTab(
                 downlinkSpeed = trafficState.downlinkSpeed,
                 totalUplink = trafficState.totalUplink,
                 totalDownlink = trafficState.totalDownlink,
-                modifier = if (isEmerald) Modifier.weight(1f) else Modifier,
+                modifier = if (stackedLayout) Modifier.weight(1f) else Modifier,
                 emeraldLayout = isEmerald,
+                v2rayLayout = isV2ray,
                 onToggle = { onAction(MainAction.ToggleService) },
                 onTest = { onAction(MainAction.TestCurrentServer) },
                 onAutoOptimize = { onAction(MainAction.AutoOptimize) },
