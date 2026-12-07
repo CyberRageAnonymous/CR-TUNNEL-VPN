@@ -167,7 +167,7 @@ fun ConnectionSection(
                 onTest = onTest,
                 modifier = Modifier
                     .align(Alignment.BottomCenter)
-                    .padding(horizontal = 16.dp, bottom = 16.dp)
+                    .padding(start = 16.dp, end = 16.dp, bottom = 16.dp)
             )
         }
         return
