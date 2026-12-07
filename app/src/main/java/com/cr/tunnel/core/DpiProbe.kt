@@ -110,8 +110,8 @@ object DpiProbe {
         Socket().use { plain ->
             plain.connect(InetSocketAddress(ip, 443), CONNECT_TIMEOUT_MS)
             plain.soTimeout = TLS_TIMEOUT_MS
-            val ssl = SSLSocketFactory.getDefault()
-                .createSocket(plain, PROBE_HOST, 443, true) as SSLSocket
+            val factory = SSLSocketFactory.getDefault() as SSLSocketFactory
+            val ssl = factory.createSocket(plain, PROBE_HOST, 443, true) as SSLSocket
             ssl.use {
                 it.startHandshake()
                 true
