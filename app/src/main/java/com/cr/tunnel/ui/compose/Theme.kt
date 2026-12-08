@@ -136,6 +136,45 @@ private val V2rayColor = lightColorScheme(
     surfaceContainerHighest = Color(0xFFE5E5E5), // Light Gray
 )
 
+// Dark counterpart of the v2rayNG palette: silver primary on the stock
+// 0xFF1C1B1F background, with the same orange accent and green ping color.
+private val V2rayColorDark = darkColorScheme(
+    primary = Color(0xFFC0C0C0), // Silver
+    onPrimary = Color(0xFF000000), // Black
+    primaryContainer = Color(0xFF3A3A3E), // Dark Gray
+    onPrimaryContainer = Color(0xFFE6E6E6), // Light Gray
+    secondary = Color(0xFFF97910), // v2rayNG Orange
+    onSecondary = Color(0xFF000000), // Black
+    secondaryContainer = Color(0xFF5A2A00), // Dark Orange
+    onSecondaryContainer = Color(0xFFFFDBCA), // Light Orange
+    tertiary = Color(0xFF009966), // v2rayNG Green
+    onTertiary = Color(0xFFFFFFFF), // White
+    tertiaryContainer = Color(0xFF00523A), // Dark Green
+    onTertiaryContainer = Color(0xFFB2F2DA), // Light Green
+    error = Color(0xFFFFB4AB), // Light Red
+    errorContainer = Color(0xFF93000A), // Dark Red
+    onError = Color(0xFF690005), // Deep Red
+    onErrorContainer = Color(0xFFFFDAD6), // Light Red
+    background = Color(0xFF1C1B1F), // v2rayNG dark background
+    onBackground = Color(0xFFE6E6E6), // Light Gray
+    surface = Color(0xFF2A2A2D), // Matches the flat card color
+    onSurface = Color(0xFFE6E6E6), // Light Gray
+    surfaceVariant = Color(0xFF36363A), // Dark Gray
+    onSurfaceVariant = Color(0xFFB5B5BA), // Light Gray
+    outline = Color(0xFF8A8A8E), // Gray
+    outlineVariant = Color(0xFF3C3C40), // Matches the flat card border
+    inverseSurface = Color(0xFFE6E6E6), // Light Gray
+    inverseOnSurface = Color(0xFF2A2A2D), // Dark Gray
+    inversePrimary = Color(0xFF000000), // Black
+    scrim = Color(0xFF000000), // Black
+    surfaceTint = Color(0xFFC0C0C0), // Silver
+    surfaceContainerLowest = Color(0xFF17161A), // Near Black
+    surfaceContainerLow = Color(0xFF1C1B1F), // Background
+    surfaceContainer = Color(0xFF212024), // Dark Gray
+    surfaceContainerHigh = Color(0xFF2A2A2D), // Card Gray
+    surfaceContainerHighest = Color(0xFF323236), // Lighter Gray
+)
+
 private val NeonColor = darkColorScheme(
     primary = Color(0xFF00F5FF), // Neon Cyan
     onPrimary = Color(0xFF002026), // Dark Cyan
@@ -289,7 +328,7 @@ fun resolveDarkTheme(): Boolean {
     val mode by ThemeManager.themeMode.collectAsState()
     return when (mode) {
         "1", "5" -> false
-        "2", "3", "4", "6" -> true
+        "2", "3", "4", "6", "7" -> true
         else -> isSystemInDarkTheme()
     }
 }
@@ -307,10 +346,10 @@ fun AppTheme(
     val themeMode by ThemeManager.themeMode.collectAsState()
     val premiumMode = themeMode == "4"
     val neonMode = themeMode == "3"
-    val v2rayMode = themeMode == "5"
+    val v2rayMode = themeMode == "5" || themeMode == "7"
     val emeraldMode = themeMode == "6"
     val colorScheme = when {
-        v2rayMode -> V2rayColor
+        v2rayMode -> if (darkTheme) V2rayColorDark else V2rayColor
         emeraldMode -> EmeraldColor
         premiumMode -> PremiumColor
         neonMode -> NeonColor

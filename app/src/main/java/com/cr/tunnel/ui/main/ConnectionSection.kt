@@ -198,6 +198,17 @@ fun ConnectionSection(
 
                 Spacer(modifier = Modifier.height(12.dp))
 
+                // Quick import actions sit in the top band, right under the
+                // test pill, so they can never collide with the fixed
+                // connect circle further down the screen.
+                QuickActionsRow(
+                    onImportQr = onImportQr,
+                    onImportClipboard = onImportClipboard,
+                    onImportFile = onImportFile
+                )
+
+                Spacer(modifier = Modifier.height(12.dp))
+
                 Text(
                     text = displayText,
                     style = MaterialTheme.typography.bodyMedium,
@@ -226,16 +237,6 @@ fun ConnectionSection(
                     uplinkSpeed = uplinkSpeed,
                     downlinkSpeed = downlinkSpeed,
                     isDarkTheme = isDarkTheme
-                )
-
-                // Quick import actions live in the scroll flow, right after the
-                // traffic card, so they never sit on top of it.
-                Spacer(modifier = Modifier.height(16.dp))
-
-                QuickActionsRow(
-                    onImportQr = onImportQr,
-                    onImportClipboard = onImportClipboard,
-                    onImportFile = onImportFile
                 )
 
                 // Clears the fixed connect circle below.

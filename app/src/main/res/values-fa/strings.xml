@@ -498,8 +498,9 @@
         <item>تاریک</item>
         <item>CR Neon</item>
         <item>Premium</item>
-        <item>V2Ray</item>
+        <item>V2Ray روشن</item>
         <item>Emerald</item>
+        <item>V2Ray تیره</item>
     </string-array>
 
     <string name="routing_preset_china_whitelist">لیست سفید چین ( دور زدن سرزمین اصلی )</string>

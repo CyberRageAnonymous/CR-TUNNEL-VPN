@@ -498,8 +498,9 @@
         <item>Тёмная</item>
         <item>CR Neon</item>
         <item>Premium</item>
-        <item>V2Ray</item>
+        <item>V2Ray светлая</item>
         <item>Emerald</item>
+        <item>V2Ray тёмная</item>
     </string-array>
 
     <string name="routing_preset_china_whitelist">Белый список Китая</string>

@@ -99,7 +99,7 @@ fun MainBottomBar(
         }
         NavigationBar(
             containerColor = when {
-                isV2ray -> Color.White
+                isV2ray -> MaterialTheme.colorScheme.surface
                 isNeon -> Color(0xF2000000)
                 isDarkTheme -> Color(0xF00F1530)
                 else -> Color(0xF5FFFFFF)

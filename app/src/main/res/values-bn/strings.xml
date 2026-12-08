@@ -498,8 +498,9 @@
         <item>ডার্ক</item>
         <item>CR Neon</item>
         <item>Premium</item>
-        <item>V2Ray</item>
+        <item>V2Ray লাইট</item>
         <item>Emerald</item>
+        <item>V2Ray ডার্ক</item>
     </string-array>
 
     <string name="routing_preset_china_whitelist">চায়না হোয়াইটলিস্ট</string>
