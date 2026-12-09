@@ -50,11 +50,13 @@ import com.cr.tunnel.R
 import com.cr.tunnel.handler.StatsManager
 import com.cr.tunnel.ui.compose.LocalDarkTheme
 import com.cr.tunnel.ui.compose.LocalNeonTheme
+import com.cr.tunnel.ui.compose.LocalV2rayTheme
 import com.cr.tunnel.ui.compose.NeonHairline
 import com.cr.tunnel.ui.compose.glassDialogColor
 import com.cr.tunnel.ui.compose.glassSurface
 import com.cr.tunnel.ui.compose.neonCyan
 import com.cr.tunnel.ui.compose.neonPurple
+import com.cr.tunnel.ui.compose.v2rayOrange
 import kotlin.math.PI
 import kotlin.math.sin
 
@@ -75,6 +77,7 @@ fun MainBottomBar(
 ) {
     val isDarkTheme = LocalDarkTheme.current
     val isNeon = LocalNeonTheme.current
+    val isV2ray = LocalV2rayTheme.current
 
     val transition = rememberInfiniteTransition(label = "neonNav")
     val phase by transition.animateFloat(
@@ -84,16 +87,23 @@ fun MainBottomBar(
         label = "navPhase"
     )
     val shift = (sin(phase * 2 * PI).toFloat() + 1f) / 2f
-    val selectedColor = if (isNeon) lerp(neonCyan, neonPurple, shift) else NeonCyan
+    val selectedColor = when {
+        isV2ray -> v2rayOrange
+        isNeon -> lerp(neonCyan, neonPurple, shift)
+        else -> NeonCyan
+    }
 
     Column {
         if (isNeon) {
             NeonHairline()
         }
         NavigationBar(
-            containerColor = if (isNeon) {
-                Color(0xF2000000)
-            } else if (isDarkTheme) Color(0xF00F1530) else Color(0xF5FFFFFF),
+            containerColor = when {
+                isV2ray -> MaterialTheme.colorScheme.surface
+                isNeon -> Color(0xF2000000)
+                isDarkTheme -> Color(0xF00F1530)
+                else -> Color(0xF5FFFFFF)
+            },
             tonalElevation = 0.dp
         ) {
             MainTab.entries.forEach { tab ->
@@ -148,9 +158,12 @@ fun MainBottomBar(
                     colors = NavigationBarItemDefaults.colors(
                         selectedIconColor = selectedColor,
                         selectedTextColor = selectedColor,
-                        indicatorColor = if (isNeon) {
-                            selectedColor.copy(alpha = 0.18f)
-                        } else if (isDarkTheme) Color(0x2200E5FF) else Color(0x1F00A8C4),
+                        indicatorColor = when {
+                            isV2ray -> v2rayOrange.copy(alpha = 0.14f)
+                            isNeon -> selectedColor.copy(alpha = 0.18f)
+                            isDarkTheme -> Color(0x2200E5FF)
+                            else -> Color(0x1F00A8C4)
+                        },
                         unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
                         unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -195,7 +208,8 @@ fun StatsPage(
                     darkTheme = isDarkTheme,
                     cornerRadius = 18.dp,
                     fillAlpha = if (isDarkTheme) 0.12f else 0.18f,
-                    edgeAlpha = 0.4f
+                    edgeAlpha = 0.4f,
+                    flat = LocalV2rayTheme.current
                 )
                 .padding(16.dp),
             verticalAlignment = Alignment.CenterVertically
@@ -204,7 +218,12 @@ fun StatsPage(
                 modifier = Modifier
                     .size(12.dp)
                     .background(
-                        if (isRunning) Color(0xFF00E5FF) else Color(0xFFA855F7),
+                        when {
+                            LocalV2rayTheme.current && isRunning -> Color(0xFF009966)
+                            LocalV2rayTheme.current -> v2rayOrange
+                            isRunning -> Color(0xFF00E5FF)
+                            else -> Color(0xFFA855F7)
+                        },
                         RoundedCornerShape(6.dp)
                     )
             )
@@ -214,7 +233,12 @@ fun StatsPage(
                     text = if (isRunning) stringResource(R.string.stats_connected)
                     else stringResource(R.string.stats_disconnected),
                     style = MaterialTheme.typography.titleMedium,
-                    color = if (isRunning) Color(0xFF00E5FF) else MaterialTheme.colorScheme.onSurfaceVariant,
+                    color = when {
+                        LocalV2rayTheme.current && isRunning -> Color(0xFF009966)
+                        LocalV2rayTheme.current -> v2rayOrange
+                        isRunning -> Color(0xFF00E5FF)
+                        else -> MaterialTheme.colorScheme.onSurfaceVariant
+                    },
                     fontWeight = FontWeight.Bold
                 )
                 Text(
@@ -317,6 +341,7 @@ private fun StatCard(
     items: List<Pair<String, String>>,
     isDarkTheme: Boolean
 ) {
+    val isV2ray = LocalV2rayTheme.current
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -324,7 +349,8 @@ private fun StatCard(
                 darkTheme = isDarkTheme,
                 cornerRadius = 18.dp,
                 fillAlpha = if (isDarkTheme) 0.12f else 0.18f,
-                edgeAlpha = 0.35f
+                edgeAlpha = 0.35f,
+                flat = isV2ray
             )
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp)
@@ -332,7 +358,7 @@ private fun StatCard(
         Text(
             text = title,
             style = MaterialTheme.typography.titleSmall,
-            color = Color(0xFF00E5FF),
+            color = if (isV2ray) v2rayOrange else Color(0xFF00E5FF),
             fontWeight = FontWeight.Bold
         )
         items.forEach { (label, value) ->
@@ -393,7 +419,8 @@ fun SettingsPage(
                         darkTheme = isDarkTheme,
                         cornerRadius = 16.dp,
                         fillAlpha = if (isDarkTheme) 0.10f else 0.20f,
-                        edgeAlpha = 0.32f
+                        edgeAlpha = 0.32f,
+                        flat = LocalV2rayTheme.current
                     )
                     .clickable { onNavigate(item) }
                     .padding(horizontal = 16.dp, vertical = 14.dp),
@@ -402,7 +429,11 @@ fun SettingsPage(
                 Icon(
                     painter = painterResource(item.iconRes),
                     contentDescription = null,
-                    tint = if (item == MainDestination.Settings) NeonPurple else NeonCyan,
+                    tint = when {
+                        LocalV2rayTheme.current -> v2rayOrange
+                        item == MainDestination.Settings -> NeonPurple
+                        else -> NeonCyan
+                    },
                     modifier = Modifier.size(22.dp)
                 )
                 Spacer(modifier = Modifier.width(14.dp))

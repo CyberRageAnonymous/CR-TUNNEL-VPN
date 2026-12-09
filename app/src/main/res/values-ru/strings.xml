@@ -497,6 +497,9 @@
         <item>Светлая</item>
         <item>Тёмная</item>
         <item>CR Neon</item>
+        <item>Premium</item>
+        <item>V2Ray светлая</item>
+        <item>V2Ray тёмная</item>
     </string-array>
 
     <string name="routing_preset_china_whitelist">Белый список Китая</string>
@@ -695,4 +698,24 @@
     <string name="widget_disabled">Виджет выключен</string>
     <string name="title_pref_widget_enabled">Включить виджет</string>
     <string name="summary_pref_widget_enabled">Показать виджет статуса VPN на главном экране</string>
+    <string name="title_anti_filter_settings">Антифильтрация</string>
+    <string name="title_pref_auto_fallback">Автопереключение при сбое</string>
+    <string name="summary_pref_auto_fallback">Автоматически переключаться на следующий сервер при сбое подключения</string>
+    <string name="title_pref_auto_fallback_max">Максимум попыток переключения</string>
+    <string name="title_pref_block_page_check">Определение страниц-заглушек</string>
+    <string name="summary_pref_block_page_check">Периодически проверять, не перехватывает ли трафик страница-заглушка</string>
+    <string name="dpi_probe_run">Запустить DPI-проверку</string>
+    <string name="dpi_probe_running">Проверка сети…</string>
+    <string name="dpi_probe_hint">Лучше запускать без подключения. Определяет тип фильтрации вашей сети.</string>
+    <string name="dpi_probe_none">Фильтрация не обнаружена</string>
+    <string name="dpi_probe_dns_hijack">Обнаружен перехват DNS — рекомендуется DoH</string>
+    <string name="dpi_probe_tcp_reset">Обнаружены сбросы TCP — рекомендуется фрагментация TLS</string>
+    <string name="dpi_probe_sni_blocked">Обнаружена фильтрация SNI/TLS — рекомендуется фрагментация и отпечаток браузера</string>
+    <string name="dpi_probe_http_intercepted">Обнаружен перехват HTTP (страница-заглушка) — рекомендуется сниффинг</string>
+    <string name="dpi_probe_unknown">Не удалось определить тип фильтрации</string>
+    <string name="dpi_probe_apply">Применить рекомендованные настройки</string>
+    <string name="dpi_probe_applied">Рекомендованные настройки применены — переподключитесь</string>
+    <string name="auto_fallback_status">Пробуем следующий сервер (%1$d/%2$d)…</string>
+    <string name="block_page_detected">Страница-заглушка перехватывает ваше подключение</string>
+    <string name="sub_setting_backup_url">Резервный адрес</string>
 </resources>

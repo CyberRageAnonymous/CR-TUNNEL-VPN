@@ -619,40 +619,15 @@ object AngConfigManager {
                 }
             }
             LogUtil.i(AppConfig.TAG, url)
-            val userAgent = it.subscription.userAgent
-            val requestHeaders = it.subscription.requestHeaders
-            val proxyUsername = SettingsManager.getSocksUsername()
-            val proxyPassword = SettingsManager.getSocksPassword()
 
-            var configText = try {
-                val httpPort = SettingsManager.getHttpPort()
-                HttpUtil.getUrlContentWithUserAgent(
-                    UrlContentRequest(
-                        url = url,
-                        userAgent = userAgent,
-                        requestHeaders = requestHeaders,
-                        timeout = 15000,
-                        httpPort = httpPort,
-                        proxyUsername = proxyUsername,
-                        proxyPassword = proxyPassword
-                    )
-                )
-            } catch (e: Exception) {
-                LogUtil.e(AppConfig.ANG_PACKAGE, "Update subscription: proxy not ready or other error", e)
-                ""
-            }
-            if (configText.isEmpty()) {
-                configText = try {
-                    HttpUtil.getUrlContentWithUserAgent(
-                        UrlContentRequest(
-                            url = url,
-                            userAgent = userAgent,
-                            requestHeaders = requestHeaders
-                        )
-                    )
-                } catch (e: Exception) {
-                    LogUtil.e(AppConfig.TAG, "Update subscription: Failed to get URL content with user agent", e)
-                    ""
+            var configText = fetchSubscriptionText(it.subscription, url)
+            if (configText.isEmpty() && it.subscription.backupUrl.isNotBlank()) {
+                val backupUrl = HttpUtil.toIdnUrl(it.subscription.backupUrl)
+                if (Utils.isValidUrl(backupUrl) &&
+                    (it.subscription.allowInsecureUrl || Utils.isValidSubUrl(backupUrl))
+                ) {
+                    LogUtil.i(AppConfig.TAG, "Primary subscription URL failed, trying backup")
+                    configText = fetchSubscriptionText(it.subscription, backupUrl)
                 }
             }
             if (configText.isEmpty()) {
@@ -676,6 +651,46 @@ object AngConfigManager {
             LogUtil.e(AppConfig.TAG, "Failed to update config via subscription", e)
             return SubscriptionUpdateResult(failureCount = 1)
         }
+    }
+
+    private fun fetchSubscriptionText(sub: SubscriptionItem, url: String): String {
+        val userAgent = sub.userAgent
+        val requestHeaders = sub.requestHeaders
+        val proxyUsername = SettingsManager.getSocksUsername()
+        val proxyPassword = SettingsManager.getSocksPassword()
+
+        var configText = try {
+            val httpPort = SettingsManager.getHttpPort()
+            HttpUtil.getUrlContentWithUserAgent(
+                UrlContentRequest(
+                    url = url,
+                    userAgent = userAgent,
+                    requestHeaders = requestHeaders,
+                    timeout = 15000,
+                    httpPort = httpPort,
+                    proxyUsername = proxyUsername,
+                    proxyPassword = proxyPassword
+                )
+            )
+        } catch (e: Exception) {
+            LogUtil.e(AppConfig.ANG_PACKAGE, "Update subscription: proxy not ready or other error", e)
+            ""
+        }
+        if (configText.isEmpty()) {
+            configText = try {
+                HttpUtil.getUrlContentWithUserAgent(
+                    UrlContentRequest(
+                        url = url,
+                        userAgent = userAgent,
+                        requestHeaders = requestHeaders
+                    )
+                )
+            } catch (e: Exception) {
+                LogUtil.e(AppConfig.TAG, "Update subscription: Failed to get URL content with user agent", e)
+                ""
+            }
+        }
+        return configText
     }
 
     fun removeInvalidServer(subId: String) {

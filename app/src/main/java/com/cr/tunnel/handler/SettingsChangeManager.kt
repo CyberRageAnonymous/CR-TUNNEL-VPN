@@ -16,6 +16,9 @@ object SettingsChangeManager {
         AppConfig.PREF_LANGUAGE,
         AppConfig.PREF_UI_MODE_NIGHT,
         AppConfig.PREF_IS_BOOTED,
+        AppConfig.PREF_AUTO_FALLBACK_ENABLED,
+        AppConfig.PREF_AUTO_FALLBACK_MAX,
+        AppConfig.PREF_BLOCK_PAGE_CHECK_ENABLED,
     )
 
     fun notifySettingChanged(key: String) {

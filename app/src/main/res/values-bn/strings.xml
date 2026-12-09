@@ -497,6 +497,9 @@
         <item>লাইট</item>
         <item>ডার্ক</item>
         <item>CR Neon</item>
+        <item>Premium</item>
+        <item>V2Ray লাইট</item>
+        <item>V2Ray ডার্ক</item>
     </string-array>
 
     <string name="routing_preset_china_whitelist">চায়না হোয়াইটলিস্ট</string>
@@ -695,4 +698,24 @@
     <string name="widget_disabled">উইজেট নিষ্ক্রিয়</string>
     <string name="title_pref_widget_enabled">উইজেট সক্ষম করুন</string>
     <string name="summary_pref_widget_enabled">হোম স্ক্রিনে VPN স্ট্যাটাস উইজেট দেখান</string>
+    <string name="title_anti_filter_settings">ফিল্টার-বিরোধী</string>
+    <string name="title_pref_auto_fallback">ব্যর্থ হলে স্বয়ংক্রিয় ফলব্যাক</string>
+    <string name="summary_pref_auto_fallback">সংযোগ ব্যর্থ হলে স্বয়ংক্রিয়ভাবে পরবর্তী সার্ভারে যান</string>
+    <string name="title_pref_auto_fallback_max">সর্বোচ্চ ফলব্যাক প্রচেষ্টা</string>
+    <string name="title_pref_block_page_check">ব্লক পৃষ্ঠা শনাক্তকরণ</string>
+    <string name="summary_pref_block_page_check">আপনার ট্রাফিক কোনো সেন্সর করা ব্লক পৃষ্ঠা আটকাচ্ছে কিনা নিয়মিত পরীক্ষা করুন</string>
+    <string name="dpi_probe_run">DPI প্রোব চালান</string>
+    <string name="dpi_probe_running">নেটওয়ার্ক পরীক্ষা করা হচ্ছে…</string>
+    <string name="dpi_probe_hint">সংযোগ ছাড়া চালানো ভালো। আপনার নেটওয়ার্কের ফিল্টারের ধরন শনাক্ত করে।</string>
+    <string name="dpi_probe_none">কোনো ফিল্টারিং শনাক্ত হয়নি</string>
+    <string name="dpi_probe_dns_hijack">DNS হাইজ্যাকিং শনাক্ত — DoH সুপারিশ</string>
+    <string name="dpi_probe_tcp_reset">TCP রিসেট শনাক্ত — TLS ফ্র্যাগমেন্টেশন সুপারিশ</string>
+    <string name="dpi_probe_sni_blocked">SNI/TLS ফিল্টারিং শনাক্ত — ফ্র্যাগমেন্ট ও ব্রাউজার ফিঙ্গারপ্রিন্ট সুপারিশ</string>
+    <string name="dpi_probe_http_intercepted">HTTP অন্তর্গ্রহ (ব্লক পৃষ্ঠা) শনাক্ত — স্নিফিং সুপারিশ</string>
+    <string name="dpi_probe_unknown">ফিল্টারের ধরন শনাক্ত করা যায়নি</string>
+    <string name="dpi_probe_apply">সুপারিশকৃত সেটিংস প্রয়োগ করুন</string>
+    <string name="dpi_probe_applied">সুপারিশকৃত সেটিংস প্রয়োগ হয়েছে — সক্রিয় করতে আবার সংযোগ করুন</string>
+    <string name="auto_fallback_status">পরবর্তী সার্ভারে চেষ্টা চলছে (%1$d/%2$d)…</string>
+    <string name="block_page_detected">একটি ব্লক পৃষ্ঠা আপনার সংযোগ আটকাচ্ছে</string>
+    <string name="sub_setting_backup_url">বৈকল্পিক ঠিকানা</string>
 </resources>

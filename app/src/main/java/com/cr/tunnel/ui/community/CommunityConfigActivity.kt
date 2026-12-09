@@ -62,6 +62,7 @@ import com.cr.tunnel.extension.toastSuccess
 import com.cr.tunnel.ui.base.BaseComponentActivity
 import com.cr.tunnel.ui.compose.AppTopBar
 import com.cr.tunnel.ui.compose.LocalDarkTheme
+import com.cr.tunnel.ui.compose.LocalV2rayTheme
 import com.cr.tunnel.ui.compose.glassDialogColor
 import com.cr.tunnel.ui.compose.glassSurface
 
@@ -196,7 +197,8 @@ private fun CommunityCard(
                 darkTheme = LocalDarkTheme.current,
                 cornerRadius = 16.dp,
                 fillAlpha = if (LocalDarkTheme.current) 0.12f else 0.24f,
-                edgeAlpha = 0.32f
+                edgeAlpha = 0.32f,
+                flat = LocalV2rayTheme.current
             )
             .padding(14.dp)
     ) {

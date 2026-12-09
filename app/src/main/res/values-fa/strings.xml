@@ -497,6 +497,9 @@
         <item>روشن</item>
         <item>تاریک</item>
         <item>CR Neon</item>
+        <item>Premium</item>
+        <item>V2Ray روشن</item>
+        <item>V2Ray تیره</item>
     </string-array>
 
     <string name="routing_preset_china_whitelist">لیست سفید چین ( دور زدن سرزمین اصلی )</string>
@@ -695,4 +698,25 @@
     <string name="widget_disabled">ویجت غیرفعال شد</string>
     <string name="title_pref_widget_enabled">فعال‌سازی ویجت</string>
     <string name="summary_pref_widget_enabled">نمایش ویجت وضعیت VPN در صفحه اصلی</string>
+    <string name="traffic_history_title">تاریخچه ترافیک</string>
+    <string name="title_anti_filter_settings">ضد فیلترینگ</string>
+    <string name="title_pref_auto_fallback">جابه‌جایی خودکار هنگام شکست</string>
+    <string name="summary_pref_auto_fallback">در صورت شکست اتصال، به‌صورت خودکار به سرور بعدی منتقل شو</string>
+    <string name="title_pref_auto_fallback_max">حداکثر تلاش خودکار</string>
+    <string name="title_pref_block_page_check">تشخیص صفحه مسدودکننده</string>
+    <string name="summary_pref_block_page_check">به‌صورت دوره‌ای بررسی کن آیا صفحه مسدودکننده ترافیک شما را رهگیری می‌کند</string>
+    <string name="dpi_probe_run">اجرای DPI Probe</string>
+    <string name="dpi_probe_running">در حال بررسی شبکه…</string>
+    <string name="dpi_probe_hint">بهتر است بدون اتصال اجرا شود. نوع فیلترینگ شبکه شما را تشخیص می‌دهد.</string>
+    <string name="dpi_probe_none">فیلترینگی تشخیص داده نشد</string>
+    <string name="dpi_probe_dns_hijack">ربودن DNS تشخیص داده شد — DoH توصیه می‌شود</string>
+    <string name="dpi_probe_tcp_reset">قطع شدن اتصال TCP تشخیص داده شد — توصیه: تکه‌تکه کردن TLS</string>
+    <string name="dpi_probe_sni_blocked">فیلترینگ SNI/TLS تشخیص داده شد — توصیه: فرگمنت و اثرانگشت مرورگر</string>
+    <string name="dpi_probe_http_intercepted">رهگیری HTTP (صفحه مسدودکننده) تشخیص داده شد — توصیه: اسنیفینگ</string>
+    <string name="dpi_probe_unknown">نوع فیلتر قابل تشخیص نبود</string>
+    <string name="dpi_probe_apply">اعمال تنظیمات پیشنهادی</string>
+    <string name="dpi_probe_applied">تنظیمات پیشنهادی اعمال شد — برای اعمال، دوباره وصل شوید</string>
+    <string name="auto_fallback_status">در حال تلاش با سرور بعدی (%1$d/%2$d)…</string>
+    <string name="block_page_detected">یک صفحه مسدودکننده در حال رهگیری اتصال شماست</string>
+    <string name="sub_setting_backup_url">آدرس پشتیبان</string>
 </resources>

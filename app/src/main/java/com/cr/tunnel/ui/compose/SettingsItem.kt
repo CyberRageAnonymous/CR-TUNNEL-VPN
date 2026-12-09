@@ -97,7 +97,8 @@ private fun SettingsItemRow(
                 darkTheme = LocalDarkTheme.current,
                 cornerRadius = 18.dp,
                 fillAlpha = if (LocalDarkTheme.current) 0.10f else 0.22f,
-                edgeAlpha = 0.34f
+                edgeAlpha = 0.34f,
+                flat = LocalV2rayTheme.current
             )
             .alpha(if (enabled) 1f else 0.45f)
             .then(if (onClick != null) Modifier.clickable(enabled = enabled, onClick = onClick) else Modifier)

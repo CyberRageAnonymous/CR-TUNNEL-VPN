@@ -6,6 +6,7 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import com.cr.tunnel.AppConfig
 import com.cr.tunnel.R
+import com.cr.tunnel.core.BlockPageDetector
 import com.cr.tunnel.dto.CheckUpdateResult
 import com.cr.tunnel.dto.GroupMapItem
 import com.cr.tunnel.dto.LocateTarget
@@ -55,7 +56,12 @@ class MainViewModel(
     private val connectedText: String = dataSource.getString(R.string.connection_connected)
 
     private val CONNECT_WATCHDOG_MS = 25_000L
+    private val BLOCK_PAGE_CHECK_MS = 120_000L
     private var connectWatchdogJob: Job? = null
+    private var fallbackJob: Job? = null
+    private var blockPageJob: Job? = null
+    private var fallbackAttempts = 0
+    private var blockPageWarned = false
 
     private var trafficPollJob: Job? = null
     private var lastTrafficQueryTime = 0L
@@ -164,6 +170,7 @@ init {
                     toastError(R.string.toast_services_failure)
                 }
                 updateRunningState(false)
+                maybeAutoFallback()
             }
 
             MainServiceEvent.StateStopSuccess -> updateRunningState(false)
@@ -924,7 +931,66 @@ init {
                     )
                 }
                 dataSource.sendMsg2Service(AppConfig.MSG_STATE_STOP, "")
-                toastError(dataSource.getString(R.string.connection_timeout))
+                if (!maybeAutoFallback()) {
+                    toastError(dataSource.getString(R.string.connection_timeout))
+                }
+            }
+        }
+    }
+
+    private fun autoFallbackMax(): Int =
+        MmkvManager.decodeSettingsString(AppConfig.PREF_AUTO_FALLBACK_MAX, "3")
+            ?.toIntOrNull()?.coerceIn(1, 10) ?: 3
+
+    private fun maybeAutoFallback(): Boolean {
+        if (!MmkvManager.decodeSettingsBool(AppConfig.PREF_AUTO_FALLBACK_ENABLED, true)) return false
+        val max = autoFallbackMax()
+        if (fallbackAttempts >= max) return false
+        val next = nextServerGuid() ?: return false
+        fallbackAttempts++
+        updateSelectedGuid(next)
+        _uiState.update {
+            it.copy(statusText = dataSource.getString(R.string.auto_fallback_status, fallbackAttempts, max))
+        }
+        fallbackJob?.cancel()
+        fallbackJob = viewModelScope.launch {
+            // the old service needs a moment to fully stop before the next attempt starts
+            delay(800)
+            _autoConnectRequest.value = System.currentTimeMillis()
+        }
+        return true
+    }
+
+    private fun nextServerGuid(): String? {
+        val servers = currentServers()
+        if (servers.size < 2) return null
+        val current = uiState.value.selectedGuid ?: return servers.first().guid
+        val start = servers.indexOfFirst { it.guid == current }
+        if (start < 0) return servers.first().guid
+        for (offset in 1..servers.size) {
+            val guid = servers[(start + offset) % servers.size].guid
+            if (guid != current) return guid
+        }
+        return null
+    }
+
+    private fun updateBlockPageCheck(running: Boolean) {
+        if (!running) {
+            blockPageJob?.cancel()
+            blockPageJob = null
+            return
+        }
+        if (blockPageJob?.isActive == true) return
+        if (!MmkvManager.decodeSettingsBool(AppConfig.PREF_BLOCK_PAGE_CHECK_ENABLED, true)) return
+        blockPageWarned = false
+        blockPageJob = viewModelScope.launch(ioDispatcher) {
+            delay(15_000)
+            while (true) {
+                if (BlockPageDetector.isIntercepted() && !blockPageWarned) {
+                    blockPageWarned = true
+                    toastError(dataSource.getString(R.string.block_page_detected))
+                }
+                delay(BLOCK_PAGE_CHECK_MS)
             }
         }
     }
@@ -932,6 +998,9 @@ init {
     fun cancelConnectingAttempt() {
         connectWatchdogJob?.cancel()
         connectWatchdogJob = null
+        fallbackJob?.cancel()
+        fallbackJob = null
+        fallbackAttempts = 0
         _uiState.update { state ->
             if (state.isConnecting) state.copy(isConnecting = false, statusText = disconnectedText)
             else state
@@ -941,6 +1010,7 @@ init {
     private fun updateRunningState(running: Boolean, clearTestingText: Boolean = true) {
         connectWatchdogJob?.cancel()
         connectWatchdogJob = null
+        if (running) fallbackAttempts = 0
         _uiState.update { state ->
             state.copy(
                 isRunning = running,
@@ -958,6 +1028,7 @@ init {
             hasPrevTraffic = false
             lastTrafficQueryTime = System.currentTimeMillis()
         }
+        updateBlockPageCheck(running)
     }
 
     private fun formatSpeed(bytesPerSec: Long): String {
@@ -984,6 +1055,8 @@ init {
 
     override fun onCleared() {
         connectWatchdogJob?.cancel()
+        fallbackJob?.cancel()
+        blockPageJob?.cancel()
         setupGroupJob?.cancel()
         preloadJob?.cancel()
         selectedGroupLoadJob?.cancel()

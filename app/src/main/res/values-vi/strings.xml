@@ -497,6 +497,9 @@
         <item>Sáng</item>
         <item>Tối</item>
         <item>CR Neon</item>
+        <item>Premium</item>
+        <item>V2Ray sáng</item>
+        <item>V2Ray tối</item>
     </string-array>
 
     <string name="routing_preset_china_whitelist">Danh sách trắng Trung Quốc</string>
@@ -695,4 +698,24 @@
     <string name="widget_disabled">Đã tắt widget</string>
     <string name="title_pref_widget_enabled">Bật widget</string>
     <string name="summary_pref_widget_enabled">Hiển thị widget trạng thái VPN trên màn hình chính</string>
+    <string name="title_anti_filter_settings">Chống chặn</string>
+    <string name="title_pref_auto_fallback">Tự động chuyển khi lỗi</string>
+    <string name="summary_pref_auto_fallback">Tự động chuyển sang máy chủ tiếp theo khi kết nối thất bại</string>
+    <string name="title_pref_auto_fallback_max">Số lần thử tối đa</string>
+    <string name="title_pref_block_page_check">Phát hiện trang chặn</string>
+    <string name="summary_pref_block_page_check">Thường xuyên kiểm tra xem trang chặn có chặn lưu lượng của bạn không</string>
+    <string name="dpi_probe_run">Chạy DPI probe</string>
+    <string name="dpi_probe_running">Đang kiểm tra mạng…</string>
+    <string name="dpi_probe_hint">Nên chạy khi chưa kết nối. Phát hiện loại lọc mà mạng của bạn áp dụng.</string>
+    <string name="dpi_probe_none">Không phát hiện việc chặn</string>
+    <string name="dpi_probe_dns_hijack">Phát hiện DNS bị chiếm — khuyến nghị DoH</string>
+    <string name="dpi_probe_tcp_reset">Phát hiện TCP bị reset — khuyến nghị phân mảnh TLS</string>
+    <string name="dpi_probe_sni_blocked">Phát hiện lọc SNI/TLS — khuyến nghị phân mảnh và vân tay trình duyệt</string>
+    <string name="dpi_probe_http_intercepted">Phát hiện chặn HTTP (trang chặn) — khuyến nghị sniffing</string>
+    <string name="dpi_probe_unknown">Không xác định được loại chặn</string>
+    <string name="dpi_probe_apply">Áp dụng cài đặt khuyến nghị</string>
+    <string name="dpi_probe_applied">Đã áp dụng cài đặt khuyến nghị — kết nối lại để có hiệu lực</string>
+    <string name="auto_fallback_status">Đang thử máy chủ tiếp theo (%1$d/%2$d)…</string>
+    <string name="block_page_detected">Một trang chặn đang chặn kết nối của bạn</string>
+    <string name="sub_setting_backup_url">Địa chỉ dự phòng</string>
 </resources>

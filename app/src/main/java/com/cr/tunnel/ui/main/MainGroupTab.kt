@@ -27,10 +27,12 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.cr.tunnel.dto.GroupMapItem
 import com.cr.tunnel.dto.entities.ServersCache
 import com.cr.tunnel.ui.compose.LocalNeonTheme
+import com.cr.tunnel.ui.compose.LocalV2rayTheme
 import com.cr.tunnel.ui.compose.colorFabActive
 import com.cr.tunnel.ui.compose.glassDialogColor
 import com.cr.tunnel.ui.compose.neonCyan
 import com.cr.tunnel.ui.compose.neonPurple
+import com.cr.tunnel.ui.compose.v2rayOrange
 import kotlinx.coroutines.flow.StateFlow
 import kotlin.math.PI
 import kotlin.math.sin
@@ -44,6 +46,7 @@ fun GroupTabBar(
     modifier: Modifier = Modifier
 ) {
     val isNeon = LocalNeonTheme.current
+    val isV2ray = LocalV2rayTheme.current
     val transition = rememberInfiniteTransition(label = "neonTab")
     val phase by transition.animateFloat(
         initialValue = 0f,
@@ -52,7 +55,11 @@ fun GroupTabBar(
         label = "tabPhase"
     )
     val shift = (sin(phase * 2 * PI).toFloat() + 1f) / 2f
-    val activeColor = if (isNeon) lerp(neonCyan, neonPurple, shift) else colorFabActive
+    val activeColor = when {
+        isV2ray -> v2rayOrange
+        isNeon -> lerp(neonCyan, neonPurple, shift)
+        else -> colorFabActive
+    }
 
     PrimaryScrollableTabRow(
         selectedTabIndex = selectedTabIndex.coerceIn(0, groups.lastIndex),
