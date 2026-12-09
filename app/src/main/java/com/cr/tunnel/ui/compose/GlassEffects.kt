@@ -41,29 +41,23 @@ fun GlassBackground(
     content: @Composable BoxScope.() -> Unit
 ) {
     val v2ray = LocalV2rayTheme.current
-    val emerald = LocalEmeraldTheme.current
     val colors = if (darkTheme) {
         listOf(Color(0xFF05070F), Color(0xFF0A0E27), Color(0xFF0F1530))
     } else {
         listOf(Color(0xFFE9F6FF), Color(0xFFF5FAFC), Color(0xFFEFF3FF))
     }
-    val emeraldColors = listOf(
-        Color(0xFF02100B), Color(0xFF0A1A13), Color(0xFF0E2119)
-    )
 
     Box(
         modifier = modifier
             .fillMaxSize()
             .then(
-                when {
+                if (v2ray) {
                     // v2rayNG uses a plain flat background, no gradient.
-                    v2ray -> Modifier.background(
+                    Modifier.background(
                         if (darkTheme) Color(0xFF1C1B1F) else Color(0xFFF7F7F7)
                     )
-                    emerald -> Modifier.background(
-                        Brush.verticalGradient(colors = emeraldColors)
-                    )
-                    else -> Modifier.background(Brush.verticalGradient(colors = colors))
+                } else {
+                    Modifier.background(Brush.verticalGradient(colors = colors))
                 }
             )
     ) {

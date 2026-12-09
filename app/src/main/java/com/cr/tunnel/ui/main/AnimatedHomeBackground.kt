@@ -14,7 +14,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import com.cr.tunnel.ui.compose.LocalEmeraldTheme
 import kotlin.math.PI
 import kotlin.math.sin
 
@@ -35,17 +34,8 @@ fun AnimatedHomeBackground(isDarkTheme: Boolean) {
         label = "phaseB"
     )
 
-    val isEmerald = LocalEmeraldTheme.current
-    val orbCyan = when {
-        isEmerald -> Color(0xFF34D399)
-        isDarkTheme -> Color(0xFF00E5FF)
-        else -> Color(0xFF00A8C4)
-    }
-    val orbPurple = when {
-        isEmerald -> Color(0xFFA3E635)
-        isDarkTheme -> Color(0xFFA855F7)
-        else -> Color(0xFFB06EF0)
-    }
+    val orbCyan = if (isDarkTheme) Color(0xFF00E5FF) else Color(0xFF00A8C4)
+    val orbPurple = if (isDarkTheme) Color(0xFFA855F7) else Color(0xFFB06EF0)
 
     Box(
         modifier = Modifier

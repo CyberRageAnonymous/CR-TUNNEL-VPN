@@ -69,7 +69,6 @@ import com.cr.tunnel.R
 import com.cr.tunnel.dto.entities.ProfileItem
 import com.cr.tunnel.handler.MmkvManager
 import com.cr.tunnel.ui.compose.LocalDarkTheme
-import com.cr.tunnel.ui.compose.LocalEmeraldTheme
 import com.cr.tunnel.ui.compose.LocalNeonTheme
 import com.cr.tunnel.ui.compose.LocalV2rayTheme
 import com.cr.tunnel.ui.compose.QRCodeDialog
@@ -431,25 +430,23 @@ private fun HomeTab(
 ) {
     val trafficState by mainViewModel.trafficState.collectAsStateWithLifecycle()
     val isNeon = LocalNeonTheme.current
-    val isEmerald = LocalEmeraldTheme.current
     val isV2ray = LocalV2rayTheme.current
-    // V2Ray and Emerald both stack their content on top and control the
-    // connection from a fixed element at the bottom of the screen.
-    val stackedLayout = isEmerald || isV2ray
+    // The V2Ray theme stacks its content on top and controls the connection
+    // from a fixed bar at the bottom of the screen.
     Box(
         modifier = Modifier
             .fillMaxSize()
     ) {
-        // The rotating-circle background is skipped for the neon, v2ray and
-        // emerald themes; each of them brings its own look.
-        if (!isNeon && !stackedLayout) {
+        // The rotating-circle background is skipped for the neon and v2ray
+        // themes; each of them brings its own look.
+        if (!isNeon && !isV2ray) {
             AnimatedHomeBackground(isDarkTheme = isDarkTheme)
         }
         Column(
             modifier = Modifier
                 .fillMaxSize(),
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = if (stackedLayout) Arrangement.Top else Arrangement.Center
+            verticalArrangement = if (isV2ray) Arrangement.Top else Arrangement.Center
         ) {
             AnimatedVisibility(
                 visible = uiState.isAutoOptimizing,
@@ -469,16 +466,12 @@ private fun HomeTab(
                 downlinkSpeed = trafficState.downlinkSpeed,
                 totalUplink = trafficState.totalUplink,
                 totalDownlink = trafficState.totalDownlink,
-                modifier = if (stackedLayout) Modifier.weight(1f) else Modifier,
-                emeraldLayout = isEmerald,
+                modifier = if (isV2ray) Modifier.weight(1f) else Modifier,
                 v2rayLayout = isV2ray,
                 onToggle = { onAction(MainAction.ToggleService) },
                 onTest = { onAction(MainAction.TestCurrentServer) },
                 onAutoOptimize = { onAction(MainAction.AutoOptimize) },
-                onCancelAutoOptimize = { onAction(MainAction.CancelAutoOptimize) },
-                onImportQr = { onAction(MainAction.ImportQRcode) },
-                onImportClipboard = { onAction(MainAction.ImportClipboard) },
-                onImportFile = { onAction(MainAction.ImportConfigLocal) }
+                onCancelAutoOptimize = { onAction(MainAction.CancelAutoOptimize) }
             )
         }
     }
