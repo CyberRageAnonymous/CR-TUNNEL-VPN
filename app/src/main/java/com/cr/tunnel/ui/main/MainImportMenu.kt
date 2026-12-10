@@ -13,6 +13,9 @@ internal enum class ImportMenuAction(@StringRes val labelRes: Int, val action: M
     QRCode(R.string.menu_item_import_config_qrcode, MainAction.ImportQRcode, R.drawable.ic_qu_scan_24dp),
     Clipboard(R.string.menu_item_import_config_clipboard, MainAction.ImportClipboard, R.drawable.ic_copy),
     LocalFile(R.string.menu_item_import_config_local, MainAction.ImportConfigLocal, R.drawable.ic_file_24dp),
+    Aether(R.string.menu_item_import_config_aether, MainAction.ImportAether, R.drawable.ic_file_24dp),
+    WarpWireguard(R.string.menu_item_import_config_warp_wireguard, MainAction.RegisterWarp(false), R.drawable.ic_cloud_download_24dp),
+    WarpMasque(R.string.menu_item_import_config_warp_masque, MainAction.RegisterWarp(true), R.drawable.ic_flash_on_24dp),
     PolicyGroup(R.string.menu_item_import_config_policy_group, MainAction.ImportManually(EConfigType.POLICYGROUP.value), R.drawable.ic_routing_24dp),
     ProxyChain(R.string.menu_item_import_config_proxy_chain, MainAction.ImportManually(EConfigType.PROXYCHAIN.value), R.drawable.ic_settings_24dp),
     Vmess(R.string.menu_item_import_config_manually_vmess, MainAction.ImportManually(EConfigType.VMESS.value), R.drawable.ic_description_24dp),
@@ -22,6 +25,7 @@ internal enum class ImportMenuAction(@StringRes val labelRes: Int, val action: M
     Http(R.string.menu_item_import_config_manually_http, MainAction.ImportManually(EConfigType.HTTP.value), R.drawable.ic_description_24dp),
     Trojan(R.string.menu_item_import_config_manually_trojan, MainAction.ImportManually(EConfigType.TROJAN.value), R.drawable.ic_description_24dp),
     WireGuard(R.string.menu_item_import_config_manually_wireguard, MainAction.ImportManually(EConfigType.WIREGUARD.value), R.drawable.ic_description_24dp),
+    Masque(R.string.menu_item_import_config_manually_masque, MainAction.ImportManually(EConfigType.MASQUE.value), R.drawable.ic_description_24dp),
     Hysteria2(R.string.menu_item_import_config_manually_hysteria2, MainAction.ImportManually(EConfigType.HYSTERIA2.value), R.drawable.ic_description_24dp)
 }
 

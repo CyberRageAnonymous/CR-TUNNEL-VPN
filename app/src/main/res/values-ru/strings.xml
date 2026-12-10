@@ -718,4 +718,21 @@
     <string name="auto_fallback_status">Пробуем следующий сервер (%1$d/%2$d)…</string>
     <string name="block_page_detected">Страница-заглушка перехватывает ваше подключение</string>
     <string name="sub_setting_backup_url">Резервный адрес</string>
+    <string name="server_lab_local_address_hint">Если пусто, используется %1$s. IPv6-адреса применяются только при включённом IPv6.</string>
+    <string name="server_lab_remote_dns">remoteDNS (необязательно, IPv4/IPv6-адреса через запятую)</string>
+    <string name="server_lab_remote_dns_hint">Если пусто, используется %1$s. IPv6-адреса применяются только при включённом IPv6.</string>
+    <string name="server_lab_masque_warp_settings">WARP</string>
+    <string name="server_lab_request_host_masque">Узел MASQUE</string>
+    <string name="server_lab_path_masque">Путь MASQUE</string>
+    <string name="server_lab_masque_warp_private_key">Закрытый ключ WARP</string>
+    <string name="server_lab_masque_warp_public_key">Открытый ключ WARP</string>
+    <string name="menu_item_import_config_manually_masque">Добавить MASQUE</string>
+    <string name="menu_item_import_config_aether">Импорт профиля Aether</string>
+    <string name="menu_item_import_config_warp_wireguard">Добавить WARP (WireGuard)</string>
+    <string name="menu_item_import_config_warp_masque">Добавить WARP (MASQUE)</string>
+    <string name="toast_warp_register_failed">Не удалось зарегистрировать WARP. Проверьте подключение и повторите попытку.</string>
+    <string name="title_sources_credits">Источники и благодарности</string>
+    <string name="credits_intro">Это приложение основано на следующих проектах с открытым исходным кодом. Спасибо их авторам и участникам:</string>
+    <string name="credits_note">Если какая-то возможность, взятая из этих проектов, у вас не работает, напишите напрямую в наш Telegram-канал. Мы читаем каждое сообщение и исправляем то, что можем.</string>
+    <string name="credits_telegram_dm">Написать нам в Telegram</string>
 </resources>

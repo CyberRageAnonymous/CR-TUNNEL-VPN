@@ -26,6 +26,7 @@ object CoreOutboundBuilder {
             EConfigType.TROJAN -> toOutboundTrojan(profileItem)
             EConfigType.WIREGUARD -> toOutboundWireguard(profileItem)
             EConfigType.HYSTERIA2 -> toOutboundHysteria2(profileItem)
+            EConfigType.MASQUE -> toOutboundMasque(profileItem)
             EConfigType.HTTP -> toOutboundHttp(profileItem)
             else -> null
         }
@@ -47,6 +48,7 @@ object CoreOutboundBuilder {
                 || protocol.equals(EConfigType.WIREGUARD.name, true)
                 || protocol.equals(EConfigType.HYSTERIA2.name, true)
                 || protocol.equals(EConfigType.HYSTERIA.name, true)
+                || protocol.equals(EConfigType.MASQUE.name, true)
             ) {
                 muxEnabled = false
             } else if (outbound.streamSettings?.network == NetworkType.XHTTP.type) {
@@ -97,6 +99,12 @@ object CoreOutboundBuilder {
             EConfigType.HYSTERIA,
             EConfigType.HYSTERIA2 -> OutboundBean(
                 protocol = EConfigType.HYSTERIA.name.lowercase(),
+                settings = OutboundBean.OutSettingsBean(),
+                streamSettings = OutboundBean.StreamSettingsBean()
+            )
+
+            EConfigType.MASQUE -> OutboundBean(
+                protocol = EConfigType.MASQUE.name.lowercase(),
                 settings = OutboundBean.OutSettingsBean(),
                 streamSettings = OutboundBean.StreamSettingsBean()
             )
@@ -264,6 +272,88 @@ object CoreOutboundBuilder {
                 it.network = null
             }
         }
+        return outboundBean
+    }
+
+    private fun toOutboundMasque(profileItem: ProfileItem): OutboundBean? {
+        val outboundBean = createInitOutbound(EConfigType.MASQUE) ?: return null
+        profileItem.network = NetworkType.MASQUE.type
+        profileItem.security = AppConfig.TLS
+        profileItem.insecure = false
+        profileItem.alpn = profileItem.alpn?.trim()?.nullIfBlank() ?: "h3"
+
+        val rawAddresses = profileItem.localAddress
+            ?.split(",")
+            ?.map { it.trim() }
+            ?.filter { it.isNotEmpty() }
+            ?.ifEmpty { null }
+            ?: listOf(AppConfig.MASQUE_LOCAL_ADDRESS_V4, AppConfig.MASQUE_LOCAL_ADDRESS_V6)
+
+        val addresses = if (MmkvManager.decodeSettingsBool(AppConfig.PREF_IPV6_ENABLED) == true) {
+            rawAddresses
+        } else {
+            val ipv4Addresses = rawAddresses.filter { !it.contains(":") }
+            ipv4Addresses.ifEmpty { listOf(AppConfig.MASQUE_LOCAL_ADDRESS_V4) }
+        }
+
+        val defaultDns = AppConfig.MASQUE_LOCAL_REMOTE_DNS.split(",").map { it.trim() }
+
+        val rawDNS = profileItem.remoteDNS
+            ?.split(",")
+            ?.map { it.trim() }
+            ?.filter { it.isNotEmpty() }
+            ?.ifEmpty { null }
+            ?: defaultDns
+
+        val remotes = if (MmkvManager.decodeSettingsBool(AppConfig.PREF_IPV6_ENABLED) == true) {
+            rawDNS
+        } else {
+            rawDNS.filter { !it.contains(":") }
+                .ifEmpty { defaultDns.filter { !it.contains(":") } }
+        }
+
+        outboundBean.settings?.let { masque ->
+            masque.address = getServerAddress(profileItem)
+            masque.port = profileItem.serverPort.orEmpty().toIntOrNull()
+            masque.remoteDNS = remotes
+        }
+
+        val warp = if (!profileItem.secretKey.isNullOrBlank() || !profileItem.publicKey.isNullOrBlank()) {
+            OutboundBean.StreamSettingsBean.MasqueSettingsBean.WarpBean(
+                privateKey = profileItem.secretKey.orEmpty(),
+                publicKey = profileItem.publicKey.orEmpty(),
+                address = addresses
+            )
+        } else {
+            null
+        }
+
+        val sni = outboundBean.streamSettings?.let {
+            it.masqueSettings = OutboundBean.StreamSettingsBean.MasqueSettingsBean(
+                host = profileItem.host.nullIfBlank(),
+                path = profileItem.path.nullIfBlank(),
+                warp = warp
+            )
+            if (!profileItem.headers.isNullOrBlank()) {
+                val headers = JsonUtil.parseString(profileItem.headers)
+                if (headers == null || headers.entrySet().any { !it.value.isJsonPrimitive || !it.value.asJsonPrimitive.isString }) {
+                    LogUtil.e(AppConfig.TAG, "Failed to build MASQUE outbound headers: expected a JSON object with string values")
+                    return null
+                }
+                it.masqueSettings?.headers = headers.entrySet().associate { entry -> entry.key to entry.value.asString }
+            }
+            populateTransportSettings(it, profileItem)
+        }
+
+        outboundBean.streamSettings?.let {
+            val tlsProfile = profileItem.copy(
+                publicKey = null,
+                fingerPrint = if (profileItem.alpn == "h2") profileItem.fingerPrint else null,
+                echConfigList = null
+            )
+            populateTlsSettings(it, tlsProfile, sni)
+        }
+
         return outboundBean
     }
 

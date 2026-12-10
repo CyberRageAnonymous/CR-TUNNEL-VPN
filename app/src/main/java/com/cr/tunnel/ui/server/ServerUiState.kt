@@ -5,6 +5,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.Saver
 import androidx.compose.runtime.setValue
 import com.cr.tunnel.AppConfig.DEFAULT_PORT
+import com.cr.tunnel.AppConfig.MASQUE_LOCAL_ADDRESS_V4
 import com.cr.tunnel.AppConfig.REALITY
 import com.cr.tunnel.AppConfig.WIREGUARD_LOCAL_ADDRESS_V4
 import com.cr.tunnel.AppConfig.WIREGUARD_LOCAL_MTU
@@ -30,6 +31,8 @@ class ServerUiState(
     reserved: String = "0,0,0",
     localAddress: String = WIREGUARD_LOCAL_ADDRESS_V4,
     mtu: String = WIREGUARD_LOCAL_MTU,
+    remoteDNS: String = "",
+    headers: String = "",
     obfsPassword: String = "",
     portHopping: String = "",
     portHoppingInterval: String = "",
@@ -78,6 +81,8 @@ class ServerUiState(
     var reserved by mutableStateOf(reserved)
     var localAddress by mutableStateOf(localAddress)
     var mtu by mutableStateOf(mtu)
+    var remoteDNS by mutableStateOf(remoteDNS)
+    var headers by mutableStateOf(headers)
     var obfsPassword by mutableStateOf(obfsPassword)
     var portHopping by mutableStateOf(portHopping)
     var portHoppingInterval by mutableStateOf(portHoppingInterval)
@@ -117,6 +122,7 @@ class ServerUiState(
         val isShadowsocks = configType == EConfigType.SHADOWSOCKS
         val isSocksOrHttp = configType == EConfigType.SOCKS || configType == EConfigType.HTTP
         val isWireguard = configType == EConfigType.WIREGUARD
+        val isMasque = configType == EConfigType.MASQUE
         val isHysteria2 = configType == EConfigType.HYSTERIA2
 
         return initialConfig.copy(
@@ -132,22 +138,24 @@ class ServerUiState(
             },
             flow = if (isVless) flow else null,
             username = if (isSocksOrHttp) username else null,
-            secretKey = if (isWireguard) secretKey else null,
+            secretKey = if (isWireguard || isMasque) secretKey else null,
             publicKey = when {
-                isWireguard -> publicKey
+                isWireguard || isMasque -> publicKey
                 streamSecurity == REALITY -> publicKeyReality
                 else -> null
             },
             preSharedKey = if (isWireguard) preSharedKey else null,
             reserved = if (isWireguard) reserved else null,
-            localAddress = if (isWireguard) localAddress else null,
+            localAddress = if (isWireguard || isMasque) localAddress else null,
             mtu = if (isWireguard) mtu.toIntOrNull() else null,
+            remoteDNS = if (isWireguard || isMasque) remoteDNS else null,
+            headers = if (isMasque) headers.nullIfBlank() else null,
             obfsPassword = if (isHysteria2) obfsPassword else null,
             portHopping = if (isHysteria2) portHopping else null,
             portHoppingInterval = if (isHysteria2) portHoppingInterval else null,
             bandwidthDown = if (isHysteria2) bandwidthDown else null,
             bandwidthUp = if (isHysteria2) bandwidthUp else null,
-            network = network,
+            network = if (isMasque) NetworkType.MASQUE.type else network,
             headerType = headerType,
             mode = mode.nullIfBlank(),
             xhttpMode = xhttpMode.nullIfBlank(),
@@ -197,8 +205,11 @@ class ServerUiState(
                 publicKey = initialConfig.publicKey ?: "",
                 preSharedKey = initialConfig.preSharedKey ?: "",
                 reserved = initialConfig.reserved ?: "0,0,0",
-                localAddress = initialConfig.localAddress ?: WIREGUARD_LOCAL_ADDRESS_V4,
+                localAddress = initialConfig.localAddress
+                    ?: if (initialConfig.configType == EConfigType.MASQUE) MASQUE_LOCAL_ADDRESS_V4 else WIREGUARD_LOCAL_ADDRESS_V4,
                 mtu = initialConfig.mtu?.toString() ?: WIREGUARD_LOCAL_MTU,
+                remoteDNS = initialConfig.remoteDNS ?: "",
+                headers = initialConfig.headers ?: "",
                 obfsPassword = initialConfig.obfsPassword ?: "",
                 portHopping = initialConfig.portHopping ?: "",
                 portHoppingInterval = initialConfig.portHoppingInterval ?: "",

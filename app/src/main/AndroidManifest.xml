@@ -112,6 +112,10 @@
             android:exported="false"
             android:windowSoftInputMode="stateUnchanged|adjustResize" />
         <activity
+            android:name=".ui.server.ServerMasqueActivity"
+            android:exported="false"
+            android:windowSoftInputMode="stateUnchanged|adjustResize" />
+        <activity
             android:name=".ui.server.ServerCustomConfigActivity"
             android:exported="false"
             android:windowSoftInputMode="stateUnchanged|adjustResize" />
@@ -251,6 +255,9 @@
             android:exported="false" />
         <activity
             android:name=".ui.AboutActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.CreditsActivity"
             android:exported="false" />
 
         <service

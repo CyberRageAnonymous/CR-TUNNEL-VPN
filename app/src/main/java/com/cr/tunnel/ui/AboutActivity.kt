@@ -84,6 +84,15 @@ fun AboutScreen(onBackClick: () -> Unit) {
                 onClick = { showOssDialog = true }
             )
             SettingsMenuItem(
+                icon = painterResource(R.drawable.ic_star_24dp),
+                title = stringResource(R.string.title_sources_credits),
+                onClick = {
+                    context.startActivity(
+                        android.content.Intent(context, CreditsActivity::class.java)
+                    )
+                }
+            )
+            SettingsMenuItem(
                 icon = painterResource(R.drawable.ic_feedback_24dp),
                 title = stringResource(R.string.title_pref_feedback),
                 onClick = { Utils.openUri(context, AppConfig.APP_ISSUES_URL) }

@@ -718,4 +718,21 @@
     <string name="auto_fallback_status">Đang thử máy chủ tiếp theo (%1$d/%2$d)…</string>
     <string name="block_page_detected">Một trang chặn đang chặn kết nối của bạn</string>
     <string name="sub_setting_backup_url">Địa chỉ dự phòng</string>
+    <string name="server_lab_local_address_hint">Nếu để trống, mặc định là %1$s. Địa chỉ IPv6 chỉ được dùng khi IPv6 được bật.</string>
+    <string name="server_lab_remote_dns">remoteDNS (tùy chọn, các địa chỉ IPv4/IPv6 cách nhau bằng dấu phẩy)</string>
+    <string name="server_lab_remote_dns_hint">Nếu để trống, mặc định là %1$s. Địa chỉ IPv6 chỉ được dùng khi IPv6 được bật.</string>
+    <string name="server_lab_masque_warp_settings">WARP</string>
+    <string name="server_lab_request_host_masque">Máy chủ MASQUE</string>
+    <string name="server_lab_path_masque">Đường dẫn MASQUE</string>
+    <string name="server_lab_masque_warp_private_key">Khóa riêng WARP</string>
+    <string name="server_lab_masque_warp_public_key">Khóa công khai WARP</string>
+    <string name="menu_item_import_config_manually_masque">Thêm [MASQUE]</string>
+    <string name="menu_item_import_config_aether">Nhập hồ sơ Aether</string>
+    <string name="menu_item_import_config_warp_wireguard">Thêm WARP (WireGuard)</string>
+    <string name="menu_item_import_config_warp_masque">Thêm WARP (MASQUE)</string>
+    <string name="toast_warp_register_failed">Đăng ký WARP thất bại. Hãy kiểm tra kết nối và thử lại.</string>
+    <string name="title_sources_credits">Nguồn và ghi nhận</string>
+    <string name="credits_intro">Ứng dụng này được xây dựng dựa trên các dự án mã nguồn mở sau. Cảm ơn tác giả và những người đóng góp:</string>
+    <string name="credits_note">Nếu một tính năng lấy từ các dự án này không hoạt động với bạn, hãy nhắn tin trực tiếp đến kênh Telegram của chúng tôi. Chúng tôi đọc mọi tin nhắn và sửa những gì có thể.</string>
+    <string name="credits_telegram_dm">Nhắn tin cho chúng tôi trên Telegram</string>
 </resources>

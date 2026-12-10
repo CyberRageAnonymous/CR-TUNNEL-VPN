@@ -24,6 +24,7 @@ import com.cr.tunnel.handler.NetModVault
 import com.cr.tunnel.handler.UpdateCheckerManager
 import com.cr.tunnel.ui.base.BaseViewModel
 import com.cr.tunnel.util.LogUtil
+import com.cr.tunnel.util.WarpRegistrar
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineDispatcher
@@ -263,6 +264,7 @@ init {
             is MainAction.RemoveServer -> removeServerAndRefresh(action.guid)
             is MainAction.Search -> filterConfig(action.query)
             is MainAction.ImportBatchConfig -> importBatchConfig(action.configText)
+            is MainAction.RegisterWarp -> registerWarp(action.masque)
             is MainAction.LocateHandled -> consumeLocateTarget(action.target)
             is MainAction.ShareQRCode -> {
                 val bitmap = dataSource.share2QRCode(action.guid)
@@ -278,6 +280,7 @@ init {
             MainAction.ImportQRcode,
             MainAction.ImportClipboard,
             MainAction.ImportConfigLocal,
+            MainAction.ImportAether,
             is MainAction.ImportManually,
             MainAction.RestartService,
             MainAction.LocateSelectedServer,
@@ -463,32 +466,56 @@ init {
         launchLoading {
             withContext(ioDispatcher) {
                 try {
-                    val (count, countSub) = dataSource.importBatchConfig(
-                        configText, uiState.value.selectedGroupId, true
-                    )
-                    when {
-                        count > 0 -> {
-                            toast(dataSource.getString(R.string.title_import_config_count, count))
-                            setupGroupTab(forceRefresh = true)
-                        }
-
-                        countSub > 0 -> setupGroupTab(forceRefresh = true)
-                        NetModVault.isNmContent(configText) ->
-                            toastError(R.string.toast_nm_invalid)
-
-                        AngConfigManager.isCrtContent(configText) ->
-                            toastError(R.string.toast_crt_invalid)
-
-                        AngConfigManager.isEncryptedNpvConfig(configText) ->
-                            toastError(R.string.toast_npv_encrypted)
-
-                        else -> toastError(R.string.toast_failure)
-                    }
+                    importConfigText(configText)
                 } catch (cancelled: CancellationException) {
                     throw cancelled
                 } catch (e: Exception) {
                     LogUtil.e(AppConfig.TAG, "Failed to import batch config", e)
                     toastError(R.string.toast_failure)
+                }
+            }
+        }
+    }
+
+    private suspend fun importConfigText(configText: String) {
+        val (count, countSub) = dataSource.importBatchConfig(
+            configText, uiState.value.selectedGroupId, true
+        )
+        when {
+            count > 0 -> {
+                toast(dataSource.getString(R.string.title_import_config_count, count))
+                setupGroupTab(forceRefresh = true)
+            }
+
+            countSub > 0 -> setupGroupTab(forceRefresh = true)
+            NetModVault.isNmContent(configText) ->
+                toastError(R.string.toast_nm_invalid)
+
+            AngConfigManager.isCrtContent(configText) ->
+                toastError(R.string.toast_crt_invalid)
+
+            AngConfigManager.isEncryptedNpvConfig(configText) ->
+                toastError(R.string.toast_npv_encrypted)
+
+            else -> toastError(R.string.toast_failure)
+        }
+    }
+
+    private fun registerWarp(masque: Boolean) {
+        launchLoading {
+            withContext(ioDispatcher) {
+                try {
+                    val link = if (masque) {
+                        WarpRegistrar.registerMasque()
+                    } else {
+                        WarpRegistrar.registerWireGuard()
+                    }
+                    importConfigText(link)
+                } catch (cancelled: CancellationException) {
+                    throw cancelled
+                } catch (e: Exception) {
+                    LogUtil.e(AppConfig.TAG, "Failed to register WARP device", e)
+                    toastError(R.string.toast_warp_register_failed)
                 }
             }
         }

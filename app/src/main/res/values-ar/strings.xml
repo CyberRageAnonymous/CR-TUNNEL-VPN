@@ -718,4 +718,21 @@
     <string name="auto_fallback_status">جارٍ تجربة الخادم التالي (%1$d/%2$d)…</string>
     <string name="block_page_detected">صفحة حجب تعترض اتصالك</string>
     <string name="sub_setting_backup_url">عنوان احتياطي</string>
+    <string name="server_lab_local_address_hint">إذا كان فارغًا، فسيُستخدم %1$s افتراضيًا. لا تُستخدم عناوين IPv6 إلا عند تفعيل IPv6.</string>
+    <string name="server_lab_remote_dns">remoteDNS (اختياري، عناوين IPv4/IPv6 مفصولة بفواصل)</string>
+    <string name="server_lab_remote_dns_hint">إذا كان فارغًا، فسيُستخدم %1$s افتراضيًا. لا تُستخدم عناوين IPv6 إلا عند تفعيل IPv6.</string>
+    <string name="server_lab_masque_warp_settings">WARP</string>
+    <string name="server_lab_request_host_masque">مضيف MASQUE</string>
+    <string name="server_lab_path_masque">مسار MASQUE</string>
+    <string name="server_lab_masque_warp_private_key">المفتاح السري WARP</string>
+    <string name="server_lab_masque_warp_public_key">المفتاح العام WARP</string>
+    <string name="menu_item_import_config_manually_masque">إضافة [MASQUE]</string>
+    <string name="menu_item_import_config_aether">استيراد هوية Aether</string>
+    <string name="menu_item_import_config_warp_wireguard">إضافة WARP (WireGuard)</string>
+    <string name="menu_item_import_config_warp_masque">إضافة WARP (MASQUE)</string>
+    <string name="toast_warp_register_failed">تعذّر تسجيل WARP. تحقق من اتصالك وحاول مرة أخرى.</string>
+    <string name="title_sources_credits">المصادر والشكر</string>
+    <string name="credits_intro">يعتمد هذا التطبيق على المشاريع مفتوحة المصدر التالية. شكرًا لمؤلفيها ومساهميها:</string>
+    <string name="credits_note">إذا لم تعمل معك إحدى الميزات المأخوذة من هذه المشاريع، فأرسل رسالة خاصة إلى قناتنا على تلغرام. نقرأ كل رسالة ونصلح ما نستطيع.</string>
+    <string name="credits_telegram_dm">راسلنا على تلغرام</string>
 </resources>

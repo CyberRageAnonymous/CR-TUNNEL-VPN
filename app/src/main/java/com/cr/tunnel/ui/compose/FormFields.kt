@@ -38,6 +38,7 @@ fun FormTextField(
     keyboardType: KeyboardType = KeyboardType.Text,
     placeholder: String? = null,
     maxLines: Int = 5,
+    supportingText: String? = null,
 ) {
     Box(
         modifier = modifier
@@ -50,6 +51,14 @@ fun FormTextField(
             onValueChange = onValueChange,
             label = { Text(label) },
             placeholder = placeholder?.let { { Text(it) } },
+            supportingText = supportingText?.let {
+                {
+                    Text(
+                        text = it,
+                        style = MaterialTheme.typography.bodySmall
+                    )
+                }
+            },
             singleLine = false,
             maxLines = maxLines,
             enabled = enabled,

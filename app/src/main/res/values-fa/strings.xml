@@ -719,4 +719,21 @@
     <string name="auto_fallback_status">در حال تلاش با سرور بعدی (%1$d/%2$d)…</string>
     <string name="block_page_detected">یک صفحه مسدودکننده در حال رهگیری اتصال شماست</string>
     <string name="sub_setting_backup_url">آدرس پشتیبان</string>
+    <string name="server_lab_local_address_hint">اگر خالی باشد، به‌طور پیش‌فرض از %1$s استفاده می‌شود. آدرس‌های IPv6 فقط زمانی استفاده می‌شوند که IPv6 فعال باشد.</string>
+    <string name="server_lab_remote_dns">remoteDNS (اختیاری، آدرس‌های IPv4/IPv6 جدا شده با کاما)</string>
+    <string name="server_lab_remote_dns_hint">اگر خالی باشد، به‌طور پیش‌فرض از %1$s استفاده می‌شود. آدرس‌های IPv6 فقط زمانی استفاده می‌شوند که IPv6 فعال باشد.</string>
+    <string name="server_lab_masque_warp_settings">WARP</string>
+    <string name="server_lab_request_host_masque">هاست MASQUE</string>
+    <string name="server_lab_path_masque">مسیر MASQUE</string>
+    <string name="server_lab_masque_warp_private_key">کلید خصوصی WARP</string>
+    <string name="server_lab_masque_warp_public_key">کلید عمومی WARP</string>
+    <string name="menu_item_import_config_manually_masque">افزودن [MASQUE]</string>
+    <string name="menu_item_import_config_aether">درون‌ریزی هویت Aether</string>
+    <string name="menu_item_import_config_warp_wireguard">افزودن WARP (WireGuard)</string>
+    <string name="menu_item_import_config_warp_masque">افزودن WARP (MASQUE)</string>
+    <string name="toast_warp_register_failed">ثبت WARP ناموفق بود. اتصال اینترنت را بررسی کنید و دوباره تلاش کنید.</string>
+    <string name="title_sources_credits">منابع و تقدیرها</string>
+    <string name="credits_intro">این برنامه بر پایه پروژه‌های متن‌باز زیر ساخته شده است. سپاس از نویسندگان و مشارکت‌کنندگان آن‌ها:</string>
+    <string name="credits_note">اگر یکی از ویژگی‌هایی که از این پروژه‌ها گرفته‌ایم برای شما درست کار نکرد، لطفاً در تلگرام به کانال ما پیام مستقیم بدهید. همه پیام‌ها را می‌خوانیم و تا جایی که بتوانیم مشکل را برطرف می‌کنیم.</string>
+    <string name="credits_telegram_dm">پیام مستقیم در تلگرام</string>
 </resources>
