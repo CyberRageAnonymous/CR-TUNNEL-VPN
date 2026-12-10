@@ -719,4 +719,21 @@
     <string name="auto_fallback_status">Trying next server (%1$d/%2$d)…</string>
     <string name="block_page_detected">A block page is intercepting your connection</string>
     <string name="sub_setting_backup_url">Backup URL</string>
+    <string name="server_lab_local_address_hint">If empty, defaults to %1$s. IPv6 addresses are used only when IPv6 is enabled.</string>
+    <string name="server_lab_remote_dns">remoteDNS (optional, comma-separated IPv4/IPv6)</string>
+    <string name="server_lab_remote_dns_hint">If empty, defaults to %1$s. IPv6 addresses are used only when IPv6 is enabled.</string>
+    <string name="server_lab_masque_warp_settings">WARP</string>
+    <string name="server_lab_request_host_masque">MASQUE host</string>
+    <string name="server_lab_path_masque">MASQUE path</string>
+    <string name="server_lab_masque_warp_private_key">WARP PrivateKey</string>
+    <string name="server_lab_masque_warp_public_key">WARP PublicKey</string>
+    <string name="menu_item_import_config_manually_masque">Add [MASQUE]</string>
+    <string name="menu_item_import_config_aether">Import Aether identity</string>
+    <string name="menu_item_import_config_warp_wireguard">Add WARP (WireGuard)</string>
+    <string name="menu_item_import_config_warp_masque">Add WARP (MASQUE)</string>
+    <string name="toast_warp_register_failed">WARP registration failed. Check your connection and try again.</string>
+    <string name="title_sources_credits">Sources &amp; credits</string>
+    <string name="credits_intro">This app builds on the open-source projects below. Thanks to their authors and contributors:</string>
+    <string name="credits_note">If a feature taken from one of these projects does not work for you, send a direct message to our Telegram channel. We read every message and fix what we can.</string>
+    <string name="credits_telegram_dm">Message us on Telegram</string>
 </resources>

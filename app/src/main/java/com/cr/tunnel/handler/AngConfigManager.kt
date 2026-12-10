@@ -13,8 +13,10 @@ import com.cr.tunnel.dto.entities.SubscriptionCache
 import com.cr.tunnel.dto.entities.SubscriptionItem
 import com.cr.tunnel.enums.EConfigType
 import com.cr.tunnel.extension.isNotNullEmpty
+import com.cr.tunnel.fmt.AetherFmt
 import com.cr.tunnel.fmt.CustomFmt
 import com.cr.tunnel.fmt.Hysteria2Fmt
+import com.cr.tunnel.fmt.MasqueFmt
 import com.cr.tunnel.fmt.ShadowsocksFmt
 import com.cr.tunnel.fmt.SocksFmt
 import com.cr.tunnel.fmt.TrojanFmt
@@ -27,6 +29,7 @@ import com.cr.tunnel.util.JsonUtil
 import com.cr.tunnel.util.LogUtil
 import com.cr.tunnel.util.QRCodeDecoder
 import com.cr.tunnel.util.Utils
+import com.cr.tunnel.util.WarpRegistrar
 import com.google.gson.JsonParser
 import java.net.URI
 
@@ -43,6 +46,7 @@ object AngConfigManager {
             EConfigType.TROJAN.protocolScheme to TrojanFmt::parse,
             EConfigType.VLESS.protocolScheme to VlessFmt::parse,
             EConfigType.WIREGUARD.protocolScheme to WireguardFmt::parse,
+            EConfigType.MASQUE.protocolScheme to MasqueFmt::parse,
             EConfigType.HYSTERIA2.protocolScheme to Hysteria2Fmt::parse,
             AppConfig.HY2 to Hysteria2Fmt::parse,
             AppConfig.V2RAYNFMTS to V2rayNFmt::parse
@@ -127,6 +131,7 @@ object AngConfigManager {
                 EConfigType.VLESS -> VlessFmt.toUri(config)
                 EConfigType.TROJAN -> TrojanFmt.toUri(config)
                 EConfigType.WIREGUARD -> WireguardFmt.toUri(config)
+                EConfigType.MASQUE -> MasqueFmt.toUri(config)
                 EConfigType.HYSTERIA2 -> Hysteria2Fmt.toUri(config)
                 else -> {}
             }
@@ -151,6 +156,15 @@ object AngConfigManager {
 
     fun importBatchConfig(server: String?, subid: String, append: Boolean): Pair<Int, Int> {
         val plain = CrtVault.decrypt(server) ?: server
+        val aetherText = when {
+            AetherFmt.looksLike(plain) -> plain.orEmpty()
+            AetherFmt.looksLike(Utils.decode(plain)) -> Utils.decode(plain).orEmpty()
+            else -> ""
+        }
+        if (aetherText.isNotEmpty()) {
+            val aetherCount = parseAetherConfig(aetherText, subid, append)
+            if (aetherCount > 0) return aetherCount to 0
+        }
         var count = parseBatchConfig(Utils.decode(plain), subid, append)
         if (count <= 0) {
             count = parseBatchConfig(plain, subid, append)
@@ -366,6 +380,34 @@ object AngConfigManager {
             return configs.size
         } catch (e: Exception) {
             LogUtil.e(AppConfig.TAG, "Failed to parse batch config", e)
+        }
+        return 0
+    }
+
+    private fun parseAetherConfig(text: String, subid: String, append: Boolean): Int {
+        try {
+            val identity = AetherFmt.parseIdentity(text) ?: return 0
+            val masque = if (identity.keyPem.isNotBlank()) {
+                WarpRegistrar.fetchMasqueConfig(identity.deviceId, identity.accessToken)
+            } else {
+                null
+            }
+            val configs = AetherFmt.toProfiles(identity, masque)
+            if (configs.isEmpty()) return 0
+            val removedSelected = getRemovedSelectedProfile(subid, append)
+            if (!append) {
+                MmkvManager.removeServerViaSubid(subid)
+            }
+            configs.forEach {
+                it.subscriptionId = subid
+                it.description = generateDescription(it)
+            }
+            val keyToProfile = batchSaveConfigs(configs, subid)
+            val matchKey = findMatchedProfileKey(keyToProfile, removedSelected)
+            matchKey?.let { MmkvManager.setSelectServer(it) }
+            return configs.size
+        } catch (e: Exception) {
+            LogUtil.e(AppConfig.TAG, "Failed to parse Aether config", e)
         }
         return 0
     }

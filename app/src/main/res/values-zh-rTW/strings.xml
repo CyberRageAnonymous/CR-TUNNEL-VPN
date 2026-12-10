@@ -718,4 +718,21 @@
     <string name="auto_fallback_status">正在嘗試下一台伺服器（%1$d/%2$d）…</string>
     <string name="block_page_detected">有攔截頁正在劫持你的連線</string>
     <string name="sub_setting_backup_url">備用位址</string>
+    <string name="server_lab_local_address_hint">留空時預設使用 %1$s。僅在啟用 IPv6 時才使用 IPv6 位址。</string>
+    <string name="server_lab_remote_dns">remoteDNS（選填，多個 IPv4/IPv6 位址以逗號分隔）</string>
+    <string name="server_lab_remote_dns_hint">留空時預設使用 %1$s。僅在啟用 IPv6 時才使用 IPv6 位址。</string>
+    <string name="server_lab_masque_warp_settings">WARP</string>
+    <string name="server_lab_request_host_masque">MASQUE 主機</string>
+    <string name="server_lab_path_masque">MASQUE 路徑</string>
+    <string name="server_lab_masque_warp_private_key">WARP 私鑰</string>
+    <string name="server_lab_masque_warp_public_key">WARP 公鑰</string>
+    <string name="menu_item_import_config_manually_masque">新增 [MASQUE]</string>
+    <string name="menu_item_import_config_aether">匯入 Aether 身分</string>
+    <string name="menu_item_import_config_warp_wireguard">新增 WARP (WireGuard)</string>
+    <string name="menu_item_import_config_warp_masque">新增 WARP (MASQUE)</string>
+    <string name="toast_warp_register_failed">WARP 註冊失敗。請檢查網路連線後再試一次。</string>
+    <string name="title_sources_credits">來源與致謝</string>
+    <string name="credits_intro">本應用程式基於以下開源專案建構。感謝這些專案的作者與貢獻者：</string>
+    <string name="credits_note">如果從這些專案引入的某項功能在你的裝置上無法使用，請在 Telegram 上傳私訊給我們的頻道。我們會閱讀每一則訊息，並盡力修正。</string>
+    <string name="credits_telegram_dm">在 Telegram 上聯絡我們</string>
 </resources>

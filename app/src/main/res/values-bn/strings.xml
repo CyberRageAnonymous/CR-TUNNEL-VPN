@@ -718,4 +718,21 @@
     <string name="auto_fallback_status">পরবর্তী সার্ভারে চেষ্টা চলছে (%1$d/%2$d)…</string>
     <string name="block_page_detected">একটি ব্লক পৃষ্ঠা আপনার সংযোগ আটকাচ্ছে</string>
     <string name="sub_setting_backup_url">বৈকল্পিক ঠিকানা</string>
+    <string name="server_lab_local_address_hint">খালি থাকলে ডিফল্টভাবে %1$s ব্যবহৃত হয়। IPv6 চালু থাকলেই কেবল IPv6 ঠিকানা ব্যবহৃত হয়।</string>
+    <string name="server_lab_remote_dns">remoteDNS (ঐচ্ছিক, কমা দ্বারা পৃথক করা IPv4/IPv6 ঠিকানা)</string>
+    <string name="server_lab_remote_dns_hint">খালি থাকলে ডিফল্টভাবে %1$s ব্যবহৃত হয়। IPv6 চালু থাকলেই কেবল IPv6 ঠিকানা ব্যবহৃত হয়।</string>
+    <string name="server_lab_masque_warp_settings">WARP</string>
+    <string name="server_lab_request_host_masque">MASQUE হোস্ট</string>
+    <string name="server_lab_path_masque">MASQUE পথ</string>
+    <string name="server_lab_masque_warp_private_key">WARP প্রাইভেট কী</string>
+    <string name="server_lab_masque_warp_public_key">WARP পাবলিক কী</string>
+    <string name="menu_item_import_config_manually_masque">[MASQUE] যোগ করুন</string>
+    <string name="menu_item_import_config_aether">Aether পরিচয় আমদানি করুন</string>
+    <string name="menu_item_import_config_warp_wireguard">WARP যোগ করুন (WireGuard)</string>
+    <string name="menu_item_import_config_warp_masque">WARP যোগ করুন (MASQUE)</string>
+    <string name="toast_warp_register_failed">WARP নিবন্ধন ব্যর্থ হয়েছে। আপনার সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।</string>
+    <string name="title_sources_credits">সূত্র ও কৃতজ্ঞতা</string>
+    <string name="credits_intro">এই অ্যাপটি নিচের ওপেন-সোর্স প্রকল্পগুলোর উপর ভিত্তি করে তৈরি। তাদের লেখক ও অবদানকারীদের ধন্যবাদ:</string>
+    <string name="credits_note">এই প্রকল্পগুলোর কোনো ফিচার যদি আপনার জন্য কাজ না করে, অনুগ্রহ করে টেলিগ্রাম চ্যানেলে আমাদের সরাসরি মেসেজ পাঠান। আমরা প্রতিটি বার্তা পড়ি এবং যতটা সম্ভব ঠিক করার চেষ্টা করি।</string>
+    <string name="credits_telegram_dm">টেলিগ্রামে আমাদের মেসেজ করুন</string>
 </resources>

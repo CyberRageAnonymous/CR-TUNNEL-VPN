@@ -39,6 +39,7 @@ import com.cr.tunnel.ui.server.ServerCustomConfigActivity
 import com.cr.tunnel.ui.server.ServerGroupActivity
 import com.cr.tunnel.ui.server.ServerHttpActivity
 import com.cr.tunnel.ui.server.ServerHysteria2Activity
+import com.cr.tunnel.ui.server.ServerMasqueActivity
 import com.cr.tunnel.ui.server.ServerProxyChainActivity
 import com.cr.tunnel.ui.server.ServerShadowsocksActivity
 import com.cr.tunnel.ui.server.ServerSocksActivity
@@ -127,6 +128,7 @@ class MainActivity : HelperBaseComponentActivity() {
                     MainAction.ImportQRcode -> importQRcode()
                     MainAction.ImportClipboard -> importClipboard()
                     MainAction.ImportConfigLocal -> importConfigLocal()
+                    MainAction.ImportAether -> importConfigLocal()
                     is MainAction.ImportManually -> importManually(action.type)
                     MainAction.RestartService -> restartV2Ray()
                     MainAction.LocateSelectedServer -> mainViewModel.triggerLocateSelectedServer()
@@ -291,6 +293,7 @@ class MainActivity : HelperBaseComponentActivity() {
             EConfigType.TROJAN.value -> Intent(this, ServerTrojanActivity::class.java)
             EConfigType.WIREGUARD.value -> Intent(this, ServerWireguardActivity::class.java)
             EConfigType.HYSTERIA2.value -> Intent(this, ServerHysteria2Activity::class.java)
+            EConfigType.MASQUE.value -> Intent(this, ServerMasqueActivity::class.java)
             else -> Intent(this, ServerHttpActivity::class.java).apply {
                 putExtra("createConfigType", createConfigType)
             }
@@ -343,6 +346,7 @@ class MainActivity : HelperBaseComponentActivity() {
             EConfigType.TROJAN -> ServerTrojanActivity::class.java
             EConfigType.WIREGUARD -> ServerWireguardActivity::class.java
             EConfigType.HYSTERIA2 -> ServerHysteria2Activity::class.java
+            EConfigType.MASQUE -> ServerMasqueActivity::class.java
             else -> ServerHttpActivity::class.java
         }
         val intent = Intent(this, activityClass).apply {

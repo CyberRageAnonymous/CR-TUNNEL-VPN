@@ -13,8 +13,8 @@ android {
         applicationId = "com.cr.tunnel"
         minSdk = 24
         targetSdk = 37
-        versionCode = 17
-        versionName = "1.1.6"
+        versionCode = 18
+        versionName = "1.1.8"
 
         val abiFilterList = (properties["ABI_FILTERS"] as? String)?.split(';')
         splits {

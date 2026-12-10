@@ -38,7 +38,7 @@ jobs:
         run: |
           mkdir -p app/libs
           curl -sL -o app/libs/libv2ray.aar \
-            "https://github.com/2dust/AndroidLibXrayLite/releases/download/v26.7.31/libv2ray.aar"
+            "https://github.com/2dust/AndroidLibXrayLite/releases/download/v26.12.2/libv2ray.aar"
 
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
