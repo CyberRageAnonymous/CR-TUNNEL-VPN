@@ -26,7 +26,6 @@ import com.cr.tunnel.helper.MessageHelper
 import com.cr.tunnel.service.DialerNativeService
 import com.cr.tunnel.service.DialerWebviewService
 import com.cr.tunnel.service.NetworkMonitor
-import com.cr.tunnel.util.JsonUtil
 import com.cr.tunnel.util.LogUtil
 import com.cr.tunnel.util.Utils
 import kotlinx.coroutines.CoroutineScope
@@ -47,7 +46,6 @@ object CoreServiceManager {
     private var processFinder: XrayProcessFinder? = null
     private var browserDialer: IDialerService? = null
     private var networkMonitor: NetworkMonitor? = null
-    private var currentOutboundTags: List<String> = emptyList()
 
     @Volatile
     private var isReloading = false
@@ -119,7 +117,6 @@ object CoreServiceManager {
         }
 
         currentConfig = config
-        currentOutboundTags = extractOutboundTags(result.content)
         var tunFd = vpnInterface?.fd ?: 0
         val dialerMode = BrowserDialerMode.from(config.browserDialerMode)
         val dialerAddr = if (dialerMode != null) {
@@ -193,7 +190,6 @@ object CoreServiceManager {
         MessageHelper.sendMsg2UI(service, AppConfig.MSG_STATE_STOP_SUCCESS, "")
         NotificationManager.stopUiTrafficStatsBroadcast()
         NotificationManager.cancelNotification()
-        currentOutboundTags = emptyList()
 
         try {
             service.unregisterReceiver(mMsgReceive)
@@ -247,7 +243,7 @@ object CoreServiceManager {
 
         val result = ArrayList<OutboundTrafficStat>()
 
-        // 1) Bulk query from the core (tag,direction,value;...)
+        // The core returns every outbound counter in one line: tag,direction,value;...
         runCatching {
             coreController.queryAllOutboundTrafficStats().split(';').forEach { entry ->
                 if (entry.isBlank()) return@forEach
@@ -258,41 +254,7 @@ object CoreServiceManager {
             }
         }
 
-        // 2) Fill tags the bulk query missed, using the direct per-tag query.
-        val coveredTags = result.mapTo(mutableSetOf()) { it.tag }
-        for (tag in currentOutboundTags) {
-            if (tag in coveredTags) continue
-            val uplink = queryOutboundTraffic(tag, AppConfig.UPLINK)
-            val downlink = queryOutboundTraffic(tag, AppConfig.DOWNLINK)
-            if (uplink > 0) {
-                result.add(OutboundTrafficStat(tag = tag, direction = AppConfig.UPLINK, value = uplink))
-            }
-            if (downlink > 0) {
-                result.add(OutboundTrafficStat(tag = tag, direction = AppConfig.DOWNLINK, value = downlink))
-            }
-        }
-
         return result
-    }
-
-    private fun queryOutboundTraffic(tag: String, direction: String): Long {
-        return try {
-            coreController.queryStats("outbound>>>$tag>>>traffic>>>$direction", "value")
-                .takeIf { it > 0 }
-                ?: 0L
-        } catch (e: Exception) {
-            LogUtil.e(AppConfig.TAG, "Failed to query traffic stats for $tag/$direction", e)
-            0L
-        }
-    }
-
-    private fun extractOutboundTags(content: String): List<String> {
-        val json = JsonUtil.parseString(content) ?: return emptyList()
-        val outbounds = json.get("outbounds")?.takeIf { it.isJsonArray }?.asJsonArray ?: return emptyList()
-        return outbounds.mapNotNull { element ->
-            element.takeIf { it.isJsonObject }?.asJsonObject
-                ?.get("tag")?.takeIf { it.isJsonPrimitive }?.asString
-        }
     }
 
     private fun measureV2rayDelay() {
