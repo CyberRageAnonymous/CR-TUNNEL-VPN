@@ -107,6 +107,10 @@
     <string name="toast_success">نجاح</string>
     <string name="toast_failure">فشل</string>
     <string name="toast_npv_encrypted">هذا الإعداد مشفّر من NapsternetV ولا يمكن فتحه</string>
+    <string name="npvs_password_title">ملف .npvs محمي بكلمة مرور</string>
+    <string name="npvs_password_message">أدخل كلمة المرور التي حددها منشئ هذا الإعداد.</string>
+    <string name="toast_npvs_password_wrong">كلمة المرور غير صحيحة لملف .npvs هذا</string>
+    <string name="toast_npvs_invalid">ملف .npvs هذا غير صالح أو لا يمكن فتحه</string>
     <string name="toast_crt_invalid">ملف ‎.CRT‎ غير صالح أو أنشأه تطبيق آخر</string>
     <string name="toast_nm_invalid">هذا الإعداد من NetMod غير صالح أو لا يمكن فتحه</string>
     <string name="toast_none_data">لا يوجد شيء</string>

@@ -6,11 +6,13 @@ import com.cr.tunnel.AppConfig
 import com.cr.tunnel.util.LogUtil
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
+import java.security.MessageDigest
 import java.util.zip.GZIPInputStream
 
 object NpvtDecoder {
 
     private const val MAGIC = "NPVTTBL1"
+    private const val LAST_V1_ASSET = "npvs_tlast_v1.bin"
     private val TABLES_ASSETS = arrayOf("npvt_tables.bin", "npvt_tables.bin.gz")
     private val PERM = intArrayOf(0, 5, 10, 15, 4, 9, 14, 3, 8, 13, 2, 7, 12, 1, 6, 11)
     private val SPLIT = Regex("\\s*,\\s*")
@@ -21,6 +23,7 @@ object NpvtDecoder {
     private var xor = IntArray(0)
     private var tyboxes = IntArray(0)
     private var tboxesLast = IntArray(0)
+    private var tboxesLastV1 = IntArray(0)
     private var mbl = IntArray(0)
 
     fun decodeServers(content: String): String? {
@@ -73,6 +76,7 @@ object NpvtDecoder {
             tyboxes = readBlock(bb)
             tboxesLast = readBlock(bb)
             mbl = readBlock(bb)
+            tboxesLastV1 = loadLastV1() ?: IntArray(0)
             tablesReady = true
         }
     }
@@ -98,6 +102,17 @@ object NpvtDecoder {
         return null
     }
 
+    /**
+     * The older app-key table generation. It only differs in the last-round box,
+     * so the rest of the white-box tables is shared.
+     */
+    private fun loadLastV1(): IntArray? = try {
+        val raw = AngApplication.application.assets.open(LAST_V1_ASSET).use { it.readBytes() }
+        if (raw.size != 4096) null else IntArray(4096) { raw[it].toInt() and 255 }
+    } catch (e: Exception) {
+        null
+    }
+
     private fun readBlock(bb: ByteBuffer): IntArray {
         val n = bb.int
         val data = IntArray(n)
@@ -107,7 +122,7 @@ object NpvtDecoder {
 
     private fun xorAt(r: Int, a: Int, b: Int, c: Int): Int = xor[((r * 96 + a) * 16 + b) * 16 + c]
     private fun tyAt(r: Int, b: Int, c: Int): Int = tyboxes[(r * 16 + b) * 256 + c]
-    private fun tbAt(b: Int, c: Int): Int = tboxesLast[b * 256 + c]
+    private fun tbAt(last: IntArray, b: Int, c: Int): Int = last[b * 256 + c]
     private fun mblAt(r: Int, b: Int, c: Int): Int = mbl[(r * 16 + b) * 256 + c]
 
     private fun shiftRows(b: IntArray) {
@@ -115,7 +130,7 @@ object NpvtDecoder {
         for (i in 0 until 16) b[i] = copy[PERM[i]]
     }
 
-    private fun encryptBlock(input: IntArray): IntArray {
+    private fun encryptBlock(input: IntArray, last: IntArray = tboxesLast): IntArray {
         val b = input.copyOf()
         val lastRound = nr - 1
         for (round in 0 until lastRound) {
@@ -163,32 +178,54 @@ object NpvtDecoder {
         }
         shiftRows(b)
         val out = IntArray(16)
-        for (i in 0 until 16) out[i] = tbAt(i, b[i] and 255) and 255
+        for (i in 0 until 16) out[i] = tbAt(last, i, b[i] and 255) and 255
         return out
     }
 
-    private fun decrypt(input: ByteArray): ByteArray {
-        val nonce = input.copyOfRange(0, 16)
-        val ct = input.copyOfRange(16, input.size)
+    private fun decrypt(input: ByteArray, last: IntArray = tboxesLast): ByteArray {
+        require(input.size >= 17) { "truncated payload" }
+        return ctr(input.copyOfRange(0, 16), input.copyOfRange(16, input.size), last)
+    }
+
+    private fun ctr(nonce: ByteArray, data: ByteArray, last: IntArray): ByteArray {
+        require(nonce.size == 16) { "bad nonce" }
         val counter = nonce.copyOf()
-        val out = ByteArray(ct.size)
+        val out = ByteArray(data.size)
         val ks = ByteArray(16)
-        for (i in ct.indices) {
+        for (i in data.indices) {
             if (i and 15 == 0) {
-                val blk = IntArray(16)
-                for (j in 0 until 16) blk[j] = counter[j].toInt() and 255
-                val r = encryptBlock(blk)
-                for (j in 0 until 16) ks[j] = r[j].toByte()
+                val block = IntArray(16) { counter[it].toInt() and 255 }
+                val stream = encryptBlock(block, last)
+                for (j in 0 until 16) ks[j] = stream[j].toByte()
                 var idx = 15
                 while (idx > -1) {
-                    val nb = (counter[idx].toInt() and 255) + 1
-                    val signed = if (nb > 127) nb - 256 else nb
-                    counter[idx] = nb.toByte()
-                    idx = if (signed == 0) idx - 1 else -1
+                    val next = (counter[idx].toInt() and 255) + 1
+                    counter[idx] = next.toByte()
+                    idx = if (next and 255 == 0) idx - 1 else -1
                 }
             }
-            out[i] = (ks[i and 15].toInt() xor ct[i].toInt()).toByte()
+            out[i] = (ks[i and 15].toInt() xor data[i].toInt()).toByte()
         }
         return out
+    }
+
+    /**
+     * Key derivation keys for Gen-1 NPVS files that were exported with the app
+     * key. Both last-round table generations are tried, as older exports used
+     * the other one.
+     */
+    fun appKeyKdks(salt: ByteArray): List<ByteArray> {
+        ensureTables()
+        if (!tablesReady) return emptyList()
+        val nonce = ByteArray(16)
+        System.arraycopy(salt, 0, nonce, 0, minOf(16, salt.size))
+        val prefix = "npvtunnel/appkey/v1 ".toByteArray(Charsets.UTF_8)
+        val variants = if (tboxesLastV1.isNotEmpty()) listOf(tboxesLast, tboxesLastV1) else listOf(tboxesLast)
+        val result = ArrayList<ByteArray>(variants.size)
+        for (last in variants) {
+            val stream = ctr(nonce, ByteArray(16), last)
+            result.add(MessageDigest.getInstance("SHA-256").digest(prefix + stream))
+        }
+        return result
     }
 }

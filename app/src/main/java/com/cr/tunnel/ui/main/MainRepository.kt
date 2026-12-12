@@ -206,6 +206,14 @@ class MainRepository(
         updateUI: Boolean
     ): Pair<Int, Int> = AngConfigManager.importBatchConfig(server, subscriptionId, updateUI)
 
+    override suspend fun importBatchConfigBytes(
+        bytes: ByteArray,
+        subscriptionId: String,
+        updateUI: Boolean,
+        password: String?
+    ): Pair<Int, Int> =
+        AngConfigManager.importBatchConfigBytes(bytes, subscriptionId, updateUI, password)
+
     override fun updateConfigViaSubAll(): SubscriptionUpdateResult =
         AngConfigManager.updateConfigViaSubAll()
 

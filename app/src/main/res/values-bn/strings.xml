@@ -107,6 +107,10 @@
     <string name="toast_success">সফল</string>
     <string name="toast_failure">ব্যর্থ</string>
     <string name="toast_npv_encrypted">এই NapsternetV কনফিগ এনক্রিপ্ট করা এবং খোলা যায় না</string>
+    <string name="npvs_password_title">পাসওয়ার্ড-সুরক্ষিত .npvs ফাইল</string>
+    <string name="npvs_password_message">এই কনফিগের নির্মাতা যে পাসওয়ার্ড দিয়েছেন তা লিখুন।</string>
+    <string name="toast_npvs_password_wrong">এই .npvs ফাইলের পাসওয়ার্ড ভুল</string>
+    <string name="toast_npvs_invalid">এই .npvs ফাইলটি অবৈধ বা খোলা যাবে না</string>
     <string name="toast_crt_invalid">.CRT ফাইল অবৈধ বা অন্য অ্যাপ দ্বারা তৈরি</string>
     <string name="toast_nm_invalid">এই NetMod কনফিগ অবৈধ বা খোলা যায় না</string>
     <string name="toast_none_data">কোনও তথ্য নেই</string>
