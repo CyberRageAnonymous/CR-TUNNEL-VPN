@@ -846,7 +846,7 @@ object NpvsVault {
         gen2?.let { return it }
         synchronized(this) {
             gen2?.let { return it }
-            val raw = AngApplication.application.assets.open("npvs_gen2_wb.bin.gz").use { it.readBytes() }
+            val raw = loadGen2Asset()
             val bytes = if (raw.size > 2 && raw[0] == 0x1f.toByte() && raw[1] == 0x8b.toByte()) {
                 GZIPInputStream(raw.inputStream()).use { it.readBytes() }
             } else {
@@ -854,6 +854,22 @@ object NpvsVault {
             }
             return Gen2Tables.parse(bytes).also { gen2 = it }
         }
+    }
+
+    /**
+     * Android packaging unpacks `.gz` assets and drops the suffix, so look for
+     * both names before failing.
+     */
+    private fun loadGen2Asset(): ByteArray {
+        var lastError: Exception? = null
+        for (name in arrayOf("npvs_gen2_wb.bin", "npvs_gen2_wb.bin.gz")) {
+            try {
+                return AngApplication.application.assets.open(name).use { it.readBytes() }
+            } catch (e: Exception) {
+                lastError = e
+            }
+        }
+        throw IllegalArgumentException("the Gen-2 table asset is missing", lastError)
     }
 
     private class Gen2Tables(
