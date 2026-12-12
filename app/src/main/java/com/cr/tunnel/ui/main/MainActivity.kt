@@ -335,9 +335,9 @@ class MainActivity : HelperBaseComponentActivity() {
                 val needsPassword = NpvsVault.needsPassword(bytes)
                 withContext(Dispatchers.Main) {
                     if (needsPassword) {
-                        askNpvsPassword { password ->
+                        askNpvsPassword(onPassword = { password ->
                             mainViewModel.onAction(MainAction.ImportBatchBytes(bytes, password))
-                        }
+                        })
                     } else {
                         mainViewModel.onAction(MainAction.ImportBatchBytes(bytes, null))
                     }
