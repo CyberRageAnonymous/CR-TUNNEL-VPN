@@ -107,6 +107,10 @@
     <string name="toast_success">成功</string>
     <string name="toast_failure">失敗</string>
     <string name="toast_npv_encrypted">該 NapsternetV 設定已加密，無法開啟</string>
+    <string name="npvs_password_title">受密碼保護的 .npvs 檔案</string>
+    <string name="npvs_password_message">請輸入此設定作者設定的密碼。</string>
+    <string name="toast_npvs_password_wrong">此 .npvs 檔案的密碼錯誤</string>
+    <string name="toast_npvs_invalid">此 .npvs 檔案無效或無法開啟</string>
     <string name="toast_crt_invalid">.CRT 檔案無效或由其他應用程式建立</string>
     <string name="toast_nm_invalid">該 NetMod 設定無效或無法開啟</string>
     <string name="toast_none_data">無資料</string>

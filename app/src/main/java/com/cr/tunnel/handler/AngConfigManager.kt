@@ -154,7 +154,12 @@ object AngConfigManager {
         }
     }
 
-    fun importBatchConfig(server: String?, subid: String, append: Boolean): Pair<Int, Int> {
+    fun importBatchConfig(
+        server: String?,
+        subid: String,
+        append: Boolean,
+        password: String? = null
+    ): Pair<Int, Int> {
         val plain = CrtVault.decrypt(server) ?: server
         val aetherText = when {
             AetherFmt.looksLike(plain) -> plain.orEmpty()
@@ -171,6 +176,9 @@ object AngConfigManager {
         }
         if (count <= 0) {
             count = parseCustomConfigServer(plain, subid, append)
+        }
+        if (count <= 0) {
+            count = parseNpvsText(plain, subid, append, password)
         }
         if (count <= 0) {
             count = parseNpvContent(plain, subid, append)
@@ -190,6 +198,38 @@ object AngConfigManager {
         return count to countSub
     }
 
+    /**
+     * Imports a file that may be binary, such as an encrypted `.npvs` export.
+     * Text files go through the normal text importer.
+     */
+    fun importBatchConfigBytes(
+        bytes: ByteArray?,
+        subid: String,
+        append: Boolean,
+        password: String? = null
+    ): Pair<Int, Int> {
+        if (bytes == null || bytes.isEmpty()) return 0 to 0
+        if (NpvsVault.isBinary(bytes)) {
+            val decoded = NpvsVault.decode(bytes, password)
+            val count = parseBatchConfig(decoded.links.joinToString("\n"), subid, append)
+            return count to 0
+        }
+        val text = String(bytes, Charsets.UTF_8)
+        return importBatchConfig(text, subid, append, password)
+    }
+
+    private fun parseNpvsText(
+        content: String?,
+        subid: String,
+        append: Boolean,
+        password: String?
+    ): Int {
+        if (content.isNullOrBlank() || !NpvsVault.looksLikeText(content)) return 0
+        val decoded = NpvsVault.decodeText(content, password) ?: return 0
+        if (decoded.links.isEmpty()) return 0
+        return parseBatchConfig(decoded.links.joinToString("\n"), subid, append)
+    }
+
     private val npvConfigLinkRegex: Regex by lazy {
         val schemes = configFmtParsers.keys
             .map { it.removeSuffix("://").removeSuffix(":") }
@@ -205,6 +245,7 @@ object AngConfigManager {
         if (content.isNullOrBlank()) return false
         val trimmed = content.trim()
         if (trimmed.startsWith("NPVT1", ignoreCase = true)) return true
+        if (trimmed.startsWith("NPVS")) return true
         val sample = trimmed.take(4096)
         val controlChars = sample.count { it.code < 32 && it != '\n' && it != '\r' && it != '\t' }
         return controlChars > sample.length / 25

@@ -24,6 +24,7 @@ import com.cr.tunnel.extension.toastSuccess
 import com.cr.tunnel.handler.AngConfigManager
 import com.cr.tunnel.handler.CrtVault
 import com.cr.tunnel.handler.MmkvManager
+import com.cr.tunnel.handler.NpvsVault
 import com.cr.tunnel.handler.SettingsChangeManager
 import com.cr.tunnel.handler.SettingsManager
 import com.cr.tunnel.ui.AboutActivity
@@ -323,12 +324,24 @@ class MainActivity : HelperBaseComponentActivity() {
     private fun importConfigLocal() {
         launchFileChooser { uri ->
             if (uri == null) return@launchFileChooser
-            try {
-                contentResolver.openInputStream(uri)?.bufferedReader()?.use { reader ->
-                    mainViewModel.onAction(MainAction.ImportBatchConfig(reader.readText()))
+            lifecycleScope.launch(Dispatchers.IO) {
+                val bytes = readFileBytes(uri)
+                if (bytes == null) {
+                    withContext(Dispatchers.Main) {
+                        toastError(R.string.toast_failure)
+                    }
+                    return@launch
                 }
-            } catch (e: Exception) {
-                LogUtil.e(AppConfig.TAG, "Failed to read content from URI", e)
+                val needsPassword = NpvsVault.needsPassword(bytes)
+                withContext(Dispatchers.Main) {
+                    if (needsPassword) {
+                        askNpvsPassword(onPassword = { password ->
+                            mainViewModel.onAction(MainAction.ImportBatchBytes(bytes, password))
+                        })
+                    } else {
+                        mainViewModel.onAction(MainAction.ImportBatchBytes(bytes, null))
+                    }
+                }
             }
         }
     }

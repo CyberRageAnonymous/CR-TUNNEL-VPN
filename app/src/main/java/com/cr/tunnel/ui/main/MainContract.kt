@@ -67,5 +67,7 @@ sealed interface MainAction {
 
     data class ImportBatchConfig(val configText: String) : MainAction
 
+    data class ImportBatchBytes(val bytes: ByteArray, val password: String? = null) : MainAction
+
     data class LocateHandled(val target: LocateTarget) : MainAction
 }

@@ -21,6 +21,8 @@ import com.cr.tunnel.handler.AngConfigManager
 import com.cr.tunnel.handler.LatencyHistoryManager
 import com.cr.tunnel.handler.MmkvManager
 import com.cr.tunnel.handler.NetModVault
+import com.cr.tunnel.handler.NpvsPasswordException
+import com.cr.tunnel.handler.NpvsVault
 import com.cr.tunnel.handler.UpdateCheckerManager
 import com.cr.tunnel.ui.base.BaseViewModel
 import com.cr.tunnel.util.LogUtil
@@ -264,6 +266,7 @@ init {
             is MainAction.RemoveServer -> removeServerAndRefresh(action.guid)
             is MainAction.Search -> filterConfig(action.query)
             is MainAction.ImportBatchConfig -> importBatchConfig(action.configText)
+            is MainAction.ImportBatchBytes -> importBatchBytes(action.bytes, action.password)
             is MainAction.RegisterWarp -> registerWarp(action.masque)
             is MainAction.LocateHandled -> consumeLocateTarget(action.target)
             is MainAction.ShareQRCode -> {
@@ -469,6 +472,11 @@ init {
                     importConfigText(configText)
                 } catch (cancelled: CancellationException) {
                     throw cancelled
+                } catch (e: NpvsPasswordException) {
+                    toastError(
+                        if (e.wrong) R.string.toast_npvs_password_wrong
+                        else R.string.toast_npv_encrypted
+                    )
                 } catch (e: Exception) {
                     LogUtil.e(AppConfig.TAG, "Failed to import batch config", e)
                     toastError(R.string.toast_failure)
@@ -497,6 +505,55 @@ init {
             AngConfigManager.isEncryptedNpvConfig(configText) ->
                 toastError(R.string.toast_npv_encrypted)
 
+            else -> toastError(R.string.toast_failure)
+        }
+    }
+
+    private fun importBatchBytes(bytes: ByteArray, password: String?) {
+        launchLoading {
+            withContext(ioDispatcher) {
+                try {
+                    importConfigBytes(bytes, password)
+                } catch (cancelled: CancellationException) {
+                    throw cancelled
+                } catch (e: NpvsPasswordException) {
+                    toastError(
+                        if (e.wrong) R.string.toast_npvs_password_wrong
+                        else R.string.toast_npv_encrypted
+                    )
+                } catch (e: Exception) {
+                    LogUtil.e(AppConfig.TAG, "Failed to import binary config", e)
+                    toastError(
+                        if (NpvsVault.isBinary(bytes)) R.string.toast_npvs_invalid
+                        else R.string.toast_failure
+                    )
+                }
+            }
+        }
+    }
+
+    private suspend fun importConfigBytes(bytes: ByteArray, password: String?) {
+        val (count, countSub) = dataSource.importBatchConfigBytes(
+            bytes, uiState.value.selectedGroupId, true, password
+        )
+        if (count > 0) {
+            toast(dataSource.getString(R.string.title_import_config_count, count))
+            setupGroupTab(forceRefresh = true)
+            return
+        }
+        if (countSub > 0) {
+            setupGroupTab(forceRefresh = true)
+            return
+        }
+        if (NpvsVault.isBinary(bytes)) {
+            toastError(R.string.toast_npvs_invalid)
+            return
+        }
+        val text = String(bytes, Charsets.UTF_8)
+        when {
+            NetModVault.isNmContent(text) -> toastError(R.string.toast_nm_invalid)
+            AngConfigManager.isCrtContent(text) -> toastError(R.string.toast_crt_invalid)
+            AngConfigManager.isEncryptedNpvConfig(text) -> toastError(R.string.toast_npv_encrypted)
             else -> toastError(R.string.toast_failure)
         }
     }

@@ -107,6 +107,10 @@
     <string name="toast_success">Success</string>
     <string name="toast_failure">Failure</string>
     <string name="toast_npv_encrypted">This NapsternetV config is encrypted and can\'t be opened</string>
+    <string name="npvs_password_title">Password-protected .npvs file</string>
+    <string name="npvs_password_message">Enter the password set by this config\'s author.</string>
+    <string name="toast_npvs_password_wrong">Wrong password for this .npvs file</string>
+    <string name="toast_npvs_invalid">This .npvs file is invalid or can\'t be opened</string>
     <string name="toast_crt_invalid">This .CRT file is invalid or was made by another app</string>
     <string name="toast_nm_invalid">This NetMod config is invalid or can\'t be opened</string>
     <string name="toast_none_data">No data available</string>

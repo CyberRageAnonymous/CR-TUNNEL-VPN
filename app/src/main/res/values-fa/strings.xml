@@ -107,6 +107,10 @@
     <string name="toast_success">موفقیت‌آمیز</string>
     <string name="toast_failure">شکست!</string>
     <string name="toast_npv_encrypted">این کانفیگ NapsternetV رمزنگاری شده و قابل بازگشایی نیست</string>
+    <string name="npvs_password_title">فایل .npvs محافظت‌شده با رمز</string>
+    <string name="npvs_password_message">رمزی را که سازنده این کانفیگ تعیین کرده وارد کنید.</string>
+    <string name="toast_npvs_password_wrong">رمز این فایل .npvs اشتباه است</string>
+    <string name="toast_npvs_invalid">این فایل .npvs نامعتبر است یا باز نمی‌شود</string>
     <string name="toast_crt_invalid">این فایل .CRT نامعتبر است یا توسط برنامه دیگری ساخته شده</string>
     <string name="toast_nm_invalid">این کانفیگ NetMod نامعتبر است یا قابل بازگشایی نیست</string>
     <string name="toast_none_data">داده‌ای یافت نشد</string>

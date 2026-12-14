@@ -50,6 +50,13 @@ interface MainDataSource : Closeable {
         updateUI: Boolean
     ): Pair<Int, Int>
 
+    suspend fun importBatchConfigBytes(
+        bytes: ByteArray,
+        subscriptionId: String,
+        updateUI: Boolean,
+        password: String?
+    ): Pair<Int, Int>
+
     fun updateConfigViaSubAll(): SubscriptionUpdateResult
     fun updateConfigViaSub(subscriptionCache: SubscriptionCache): SubscriptionUpdateResult
 
